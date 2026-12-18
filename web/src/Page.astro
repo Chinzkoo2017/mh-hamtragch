@@ -1,7 +1,19 @@
 ---
 import "./style.css";
+import "./family.css";
+import Social from "./Social.astro";
+import Scene from "./Scene.astro";
 import Icon from "./Icon.astro";
-import { ui, brand, entries, nav, languages, url, type Lang } from "./site";
+import {
+  topics,
+  ui,
+  brand,
+  entries,
+  nav,
+  languages,
+  url,
+  type Lang,
+} from "./site";
 interface Props {
   lang: Lang;
   id: string;
@@ -32,6 +44,7 @@ const desc = product
       ? t.partner
       : t.intro;
 const back = group || "";
+const isMH = id === "products" || group === "products";
 ---
 
 <!doctype html>
@@ -39,7 +52,14 @@ const back = group || "";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content={import.meta.env.DEV || id === "404" ? "noindex,nofollow" : "index,follow"} />
+    <meta
+      name="robots"
+      content={
+        import.meta.env.DEV || id === "404"
+          ? "noindex,nofollow"
+          : "index,follow"
+      }
+    />
     <title>{title} · {brand}</title>
     <meta name="description" content={desc} />
     <link rel="icon" href="/leaf.svg" />
@@ -56,9 +76,9 @@ const back = group || "";
     <meta property="og:url" content={absolute(link(id))} />
     <meta
       property="og:image"
-      content={absolute(current?.photo || "/grandma.webp")}
+      content={absolute(current?.photo || "/family/couple.webp")}
     />
-    <meta property="og:image:alt" content={current?.photo ? title : t.altMa} />
+    <meta property="og:image:alt" content={current?.photo ? title : t.couple} />
     {fallback && <script is:inline>
       if (
         location.pathname.startsWith("/de/") &&
@@ -118,40 +138,42 @@ const back = group || "";
                   <span>{line} </span>
                 ))}
               </h1>
-              <a class="button" href={link("recipes")}>
-                {t.discover}
-                <Icon name="arrow" />
-              </a>
+              <div class="actions">
+                <a class="button" href={link("recipes")}>
+                  {t.discover}
+                  <Icon name="arrow" />
+                </a>
+                <a class="secondary" href={link("reels")}>
+                  <Icon name="play" />
+                  {t.watch}
+                </a>
+              </div>
             </div>
             <div class="portrait">
-              <img
-                src="/grandma.webp"
-                alt={t.altMa}
-                width="900"
-                height="900"
-                fetchpriority="high"
-              />
-              <svg aria-hidden="true" viewBox="0 0 500 500" fill="none">
+              <Scene scene="couple" lang={lang} />
+              <svg class="sprig" viewBox="0 0 120 160" aria-hidden="true">
                 <path
-                  d="M87 121l-23-18m41-4-10-28m-21 77-30-4M429 265l21-19m-12 44 31-4"
-                  stroke="#edaf30"
-                  stroke-width="8"
+                  d="M92 154Q80 82 29 40"
+                  fill="none"
+                  stroke="#34715d"
+                  stroke-width="5"
+                />
+                <path
+                  fill="#78aa96"
+                  d="M58 76Q-2 74 5 10 54 22 58 76M76 110Q29 122 9 81 59 74 76 110M77 107Q56 43 94 24 110 67 77 107"
+                />
+                <path
+                  fill="#3c826e"
+                  d="M90 143Q39 159 20 120 68 111 90 143M91 141Q78 101 118 75 131 117 91 141"
+                />
+              </svg>
+              <svg class="rays" viewBox="0 0 92 88" aria-hidden="true">
+                <path
+                  d="M12 43l9-35M40 56l29-30M53 78l31-5"
+                  fill="none"
+                  stroke="#e9a629"
+                  stroke-width="9"
                   stroke-linecap="round"
-                />
-                <path
-                  d="M394 106C353 66 418 51 415 85C446 52 467 109 394 121Z"
-                  fill="#fffaf0"
-                />
-                <g stroke="#3C826E" stroke-width="4" stroke-linecap="round">
-                  <path d="M99 416q-16-75-59-111m358 126q8-56 67-103" />
-                </g>
-                <path
-                  fill="#78AA96"
-                  d="M70 342Q16 340 9 286q53 6 61 56M86 374q-50 13-72-25 43-8 72 25M88 373q-20-45 16-76 6 46-16 76M431 364q2-58 56-62-4 49-56 62"
-                />
-                <path
-                  fill="#3C826E"
-                  d="M95 403q-48 21-71-9 47-17 71 9M405 400q-26-26-9-67 31 25 9 67M405 400q28-44 78-35-27 43-78 35"
                 />
               </svg>
             </div>
@@ -163,17 +185,18 @@ const back = group || "";
             <Icon name="arrow" />
             {back ? t[back] : t.home}
           </a>
+          {current?.topic && (
+            <div class="topic">
+              <Icon name={current.topic} />
+              {t[current.topic]}
+            </div>
+          )}
           <h1>{title}</h1>
+          {id === "reels" && <p>{t.note}</p>}
           {id === "about" && (
             <>
               <p>{t.intro}</p>
               <p>{t.story}</p>
-              <a
-                class="textlink"
-                href="https://www.instagram.com/eruul.amidral.khutuch/"
-              >
-                Instagram · @eruul.amidral.khutuch
-              </a>
             </>
           )}
           {id === "search" && (
@@ -225,84 +248,171 @@ const back = group || "";
           )}
         </div>
       )}
+
+      {(home || id === "articles" || id === "about") && (
+        <section class="block journal" id="journal">
+          <div class="wrap">
+            <div class="row">
+              <h2>{t.journal}</h2>
+              {home && (
+                <a class="textlink" href={link("articles") + "#journal"}>
+                  {t.allArticles}
+                  <Icon name="arrow" />
+                </a>
+              )}
+            </div>
+            <div class="grid">
+              {topics.flatMap((topic) =>
+                all
+                  .filter((e) => e.topic === topic)
+                  .slice(0, id === "articles" ? undefined : 1)
+                  .map((e) => (
+                    <a class="card" data-title={e.title} href={link(e.id)}>
+                      <div>
+                        <span class="topic">
+                          <Icon name={topic} />
+                          {t[topic]}
+                        </span>
+                        <strong>{e.title}</strong>
+                        <Icon name="arrow" />
+                      </div>
+                    </a>
+                  )),
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+      {(home || id === "reels" || id === "articles" || id === "search") && (
+        <Social
+          lang={lang}
+          mode={
+            home
+              ? "home"
+              : id === "reels"
+                ? "archive"
+                : id === "articles"
+                  ? "articles"
+                  : "search"
+          }
+        />
+      )}
       {(["recipes", "articles", "products"] as const).map(
         (key) =>
           (home || id === key || id === "search") && (
-            <section class:list={["block", key, { compact: !home }]}>
-              <div class="wrap">
-                {home && key === "products" ? (
-                  <a class="textlink" href={link(key)}>
-                    {t.directory}
-                    <Icon name="arrow" />
-                  </a>
-                ) : (
-                  <>
-                    {home && (
-                      <div class="row">
-                        <h2>
-                          <i>
-                            <Icon name={key === "recipes" ? "bowl" : "book"} />
-                          </i>
-                          {key === "recipes" ? t.grandma : t.grandpa}
-                        </h2>
-                        <a class="textlink" href={link(key)}>
-                          {key === "recipes" ? t.allRecipes : t.allArticles}
+            <>
+              {home && key === "products" && (
+                <section class="elders wrap">
+                  {(["kitchen", "evening"] as const).map((scene, i) => (
+                    <div class="elder">
+                      <Scene scene={scene} lang={lang} />
+                      <div>
+                        <h2>{i ? t.grandpa : t.grandma}</h2>
+                        <p>{i ? t.opa : t.oma}</p>
+                        <a
+                          class="textlink"
+                          href={
+                            i ? link("reels") + "#home" : link("recipes/soup")
+                          }
+                        >
+                          {i ? t.watch : t.read}
                           <Icon name="arrow" />
                         </a>
                       </div>
-                    )}
-                    {id === "search" && <h2>{t[key]}</h2>}
-                    <div class="grid">
-                      {key === "articles" && id !== "search" && (
-                        <img
-                          loading="lazy"
-                          src="/grandpa.webp"
-                          width="900"
-                          height="900"
-                          alt={t.altPa}
-                        />
-                      )}
-                      {all
-                        .filter((e) => e.group === key)
-                        .map((e) => (
-                          <a
-                            class="card"
-                            data-title={e.title}
-                            href={link(e.id)}
-                          >
-                            {e.photo && (
-                              <img
-                                loading="lazy"
-                                width="718"
-                                height="720"
-                                src={e.photo}
-                                alt={e.title}
-                              />
-                            )}
-                            <div>
-                              <strong>{e.title}</strong>
-                              {!!e.time && (
-                                <small>
-                                  <Icon name="time" />
-                                  {e.time} {t.minute} · {e.portions}{" "}
-                                  {t.portions}
-                                </small>
-                              )}
-                              <Icon name="arrow" />
-                            </div>
-                          </a>
-                        ))}
                     </div>
-                  </>
-                )}
-              </div>
-            </section>
+                  ))}
+                </section>
+              )}
+              <section class:list={["block", key, { compact: !home }]}>
+                <div class="wrap">
+                  {home && key === "products" ? (
+                    <a class="textlink" href={link(key)}>
+                      {t.directory}
+                      <Icon name="arrow" />
+                    </a>
+                  ) : (
+                    <>
+                      {home && (
+                        <div class="row">
+                          <h2>
+                            <i>
+                              <Icon
+                                name={key === "recipes" ? "bowl" : "book"}
+                              />
+                            </i>
+                            {key === "recipes" ? t.recipes : t.articles}
+                          </h2>
+                          <a class="textlink" href={link(key)}>
+                            {key === "recipes" ? t.allRecipes : t.allArticles}
+                            <Icon name="arrow" />
+                          </a>
+                        </div>
+                      )}
+                      {id === "search" && <h2>{t[key]}</h2>}
+                      <div class="grid">
+                        {all
+                          .filter(
+                            (e) =>
+                              e.group === key && (id === "search" || !e.topic),
+                          )
+                          .map((e) => (
+                            <a
+                              class="card"
+                              data-title={e.title}
+                              href={link(e.id)}
+                            >
+                              {e.photo && (
+                                <img
+                                  loading="lazy"
+                                  width="718"
+                                  height="720"
+                                  src={e.photo}
+                                  alt={e.title}
+                                />
+                              )}
+                              <div>
+                                <strong>{e.title}</strong>
+                                {!!e.time && (
+                                  <small>
+                                    <Icon name="time" />
+                                    {e.time} {t.minute} · {e.portions}{" "}
+                                    {t.portions}
+                                  </small>
+                                )}
+                                <Icon name="arrow" />
+                              </div>
+                            </a>
+                          ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </section>
+            </>
           ),
       )}
     </main>
     <footer>
       <div class="wrap">
-        <p>{t.partner}</p>
+        <div class="networks">
+          <a
+            href="https://www.facebook.com/profile.php?id=100063525612074"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="facebook" />
+            Facebook
+          </a>
+          <a
+            href="https://www.instagram.com/eruul.amidral.khutuch/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="instagram" />
+            Instagram
+          </a>
+        </div>
+        <p>{isMH ? t.partner : t.signoff}</p>
       </div>
     </footer>
     <script src="./client.ts"></script>

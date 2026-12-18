@@ -1,0 +1,122 @@
+---
+import { ui, url, type Lang } from "./site";
+import social from "./social.json";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+  mode: "home" | "archive" | "search" | "articles";
+}
+const { lang, mode } = Astro.props;
+const t = ui[lang];
+const archive = mode === "archive";
+const kinds =
+  mode === "articles" ? (["post"] as const) : (["reel", "post"] as const);
+---
+
+{archive && (
+  <div class="wrap filters" role="group" aria-label={t.filter}>
+    {(["all", "wife", "husband", "grandmaName", "grandpaName"] as const).map(
+      (key) => (
+        <button
+          type="button"
+          data-person={key.replace("Name", "")}
+          aria-pressed={key === "all" ? "true" : "false"}
+        >
+          {t[key]}
+        </button>
+      ),
+    )}
+  </div>
+)}
+{kinds.map((kind) => {
+  const reel = kind === "reel";
+  const list = social
+    .filter((s) => s.kind === kind)
+    .slice(0, mode === "home" && reel ? 4 : undefined);
+  return (
+    <section class:list={["block", "feed", kind]}>
+      <div class="wrap">
+        <div class="row">
+          <h2>
+            <i>
+              <Icon name={reel ? "film" : "book"} />
+            </i>
+            {reel ? t.recent : t.posts}
+          </h2>
+          {mode === "home" && reel && (
+            <a class="textlink" href={url(lang, "reels")}>
+              {t.allReels}
+              <Icon name="arrow" />
+            </a>
+          )}
+        </div>
+        <div class="tiles">
+          {list.map((s) => {
+            const text = s[lang];
+            const fb =
+              "https://www.facebook.com/" +
+              (reel ? "reel/" + s.fb + "/" : "photo.php?fbid=" + s.fb);
+            const ig =
+              "https://www.instagram.com/eruul.amidral.khutuch/" +
+              (reel ? "reel" : "p") +
+              "/" +
+              s.ig +
+              "/";
+            return (
+              <article
+                id={s.id}
+                class="tile"
+                data-people={s.people.join(" ")}
+                data-title={text.title}
+              >
+                <a
+                  class="cover"
+                  href={fb}
+                  aria-label={text.title + " · Facebook"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src={"/family/" + s.id + ".webp"}
+                    alt={text.title}
+                    loading="lazy"
+                    width="408"
+                    height="510"
+                  />
+                  {reel && (
+                    <span>
+                      <Icon name="play" />
+                    </span>
+                  )}
+                </a>
+                <div class="info">
+                  <small>
+                    <time datetime={s.date}>{s.date.replaceAll("-", ".")}</time>{" "}
+                    · {t.language}
+                  </small>
+                  <h3>{text.title}</h3>
+                  <p>{text.summary}</p>
+                  <div class="platforms">
+                    {[fb, ig].map((href, i) => (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={
+                          text.title + " · " + (i ? "Instagram" : "Facebook")
+                        }
+                      >
+                        <Icon name={i ? "instagram" : "facebook"} />
+                        {i ? "Instagram" : "Facebook"}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+})}

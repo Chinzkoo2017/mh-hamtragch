@@ -1,0 +1,150 @@
+[
+  {
+    "id": "home",
+    "date": "2026-12-18",
+    "kind": "reel",
+    "fb": "30232864646298437",
+    "ig": "DhF6zLhhCyW",
+    "people": [
+      "wife",
+      "grandpa"
+    ],
+    "mn": {
+      "title": "Ээж, аавын гэрт юуг шалгах вэ?",
+      "summary": "Гэрэлтүүлэг, хивс, угаалгын өрөөг хамтдаа тойрч үзье."
+    },
+    "de": {
+      "title": "Zu Besuch bei den Eltern",
+      "summary": "Ein Rundgang durch Flur, Wohnzimmer und Bad."
+    }
+  },
+  {
+    "id": "knees",
+    "date": "2026-12-17",
+    "kind": "reel",
+    "fb": "1862005545004420",
+    "ig": "DhDWCrVizIW",
+    "people": [
+      "husband"
+    ],
+    "mn": {
+      "title": "Өглөөний хөдөлгөөн",
+      "summary": "Өглөөний гурван хөдөлгөөнийг сандалтай хэрхэн хийх вэ?"
+    },
+    "de": {
+      "title": "Bewegung am Morgen",
+      "summary": "Drei Übungen für den Morgen mit einem Stuhl."
+    }
+  },
+  {
+    "id": "desk",
+    "date": "2026-12-16",
+    "kind": "reel",
+    "fb": "3845522998928657",
+    "ig": "DhAxMYTnNjG",
+    "people": [
+      "husband",
+      "wife"
+    ],
+    "mn": {
+      "title": "Ширээний ард нэг минут",
+      "summary": "Ажлын дундуур мөр, хүзүүгээ хөдөлгөх богино завсарлага."
+    },
+    "de": {
+      "title": "Eine Minute am Schreibtisch",
+      "summary": "Eine kurze Pause für Schultern und Nacken."
+    }
+  },
+  {
+    "id": "soup",
+    "date": "2026-12-16",
+    "kind": "reel",
+    "fb": "1299999175921196",
+    "ig": "Dg_Ui6TngFP",
+    "people": [
+      "grandma"
+    ],
+    "mn": {
+      "title": "Эмээ шөлөө хэрхэн хадгалдаг вэ?",
+      "summary": "Оройн хоолноос үлдсэн шөлөө яадаг тухай эмээтэй ярилцъя."
+    },
+    "de": {
+      "title": "Wie bewahrt Oma Suppe auf?",
+      "summary": "Oma erzählt, was sie mit der übrigen Suppe macht."
+    }
+  },
+  {
+    "id": "milk",
+    "date": "2026-12-15",
+    "kind": "reel",
+    "fb": "1024221614084220",
+    "ig": "Dg-McTfld6X",
+    "people": [
+      "wife",
+      "husband"
+    ],
+    "mn": {
+      "title": "Сүүтэй цай, тараг, ааруул",
+      "summary": "Манай гэр бүлийн нэг өдрийн цагаан идээ."
+    },
+    "de": {
+      "title": "Milchtee, Joghurt und Aaruul",
+      "summary": "Milchprodukte auf unserem Familientisch."
+    }
+  },
+  {
+    "id": "ice",
+    "date": "2026-12-14",
+    "kind": "reel",
+    "fb": "3114770388869172",
+    "ig": "Dg8hBkevVyg",
+    "people": [
+      "wife"
+    ],
+    "mn": {
+      "title": "Мөстэй замаар алхахдаа",
+      "summary": "Өвлийн өглөөний алхалт, гутлын ул, алхмын тухай."
+    },
+    "de": {
+      "title": "Unterwegs auf glatten Wegen",
+      "summary": "Ein Winterspaziergang mit einem Blick auf Sohlen und Schritte."
+    }
+  },
+  {
+    "id": "stretch",
+    "date": "2026-12-16",
+    "kind": "post",
+    "fb": "1807579301369573",
+    "ig": "DhASPKaBVoK",
+    "people": [
+      "wife",
+      "husband"
+    ],
+    "mn": {
+      "title": "Ажлын завсарлагаар хийх сунгалт",
+      "summary": "Мөр, хүзүү, нурууны гурван хөдөлгөөнийг нэг зурагт."
+    },
+    "de": {
+      "title": "Dehnpause im Büro",
+      "summary": "Drei Bewegungen für Schultern, Nacken und Rücken auf einen Blick."
+    }
+  },
+  {
+    "id": "snow",
+    "date": "2026-12-14",
+    "kind": "post",
+    "fb": "1805015988292571",
+    "ig": "Dg8hJ6JTJoj",
+    "people": [
+      "husband"
+    ],
+    "mn": {
+      "title": "Өвлийн алхалтын гурван санамж",
+      "summary": "Мөстэй замаар алхахдаа анхаарах зүйлсийг зурагт хуудсаар харууллаа."
+    },
+    "de": {
+      "title": "Drei Tipps für den Winterweg",
+      "summary": "Schuhe, Schritte und Gleichgewicht auf einem Bild."
+    }
+  }
+]

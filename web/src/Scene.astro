@@ -1,0 +1,42 @@
+---
+import { ui, type Lang } from "./site";
+interface Props {
+  scene: "couple" | "evening" | "kitchen";
+  lang: Lang;
+}
+const { scene, lang } = Astro.props;
+const t = ui[lang];
+const src = "/family/" + scene;
+---
+
+<div class:list={["scene", scene]}>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    width="720"
+    height="760"
+    poster={src + ".webp"}
+    data-src={src + ".mp4"}
+    aria-label={t[scene]}
+  ></video>
+  <button
+    hidden
+    type="button"
+    aria-label={t.play}
+    data-play={t.play}
+    data-pause={t.pause}
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      width="22"
+      height="22"
+    >
+      <path class="start" d="M6 3L21 12L6 21Z" />
+      <path class="stop" d="M5 4H10V20H5ZM14 4H19V20H14Z" />
+    </svg>
+  </button>
+</div>

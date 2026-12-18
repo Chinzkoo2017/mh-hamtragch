@@ -3,6 +3,33 @@ import type { MarkdownInstance } from "astro";
 
 export const ui = {
   mn: {
+    reels: "Рийлс",
+    recent: "Сүүлийн рийлүүд",
+    posts: "Зурагт постууд",
+    allReels: "Бүх рийл",
+    watch: "Рийл үзэх",
+    language: "Монгол хэлээр",
+    couple: "Хамтдаа оройн хоолоо идэж буй хос",
+    kitchen: "Эмээ гал тогоонд шөл аягалж байна",
+    evening: "Эмээ, өвөө хоёр гэрийнхэнтэйгээ цай ууж байна",
+    play: "Хөдөлгөөн тоглуулах",
+    pause: "Хөдөлгөөн зогсоох",
+    filter: "Дүрээр шүүх",
+    all: "Бүгд",
+    wife: "Эхнэр",
+    husband: "Нөхөр",
+    grandmaName: "Эмээ",
+    grandpaName: "Өвөө",
+    oma: "Эмээтэйгээ гал тогоонд орж, хамтдаа шөл хийцгээе.",
+    opa: "Ээж, аавынхаа гэрт очихдоо юуг анзаарах вэ?",
+    read: "Шөлний жор",
+    family: "Манай гэр бүл",
+    journal: "Гэр бүлийн тэмдэглэл",
+    run: "Гүйлт",
+    hike: "Явган аялал",
+    signoff:
+      "Манай гэр бүл гал тогоондоо туршсан жор, хамтдаа алхсан зам, дуртай зүйлсийнхээ тухай монгол, герман хэлээр хуваалцдаг.",
+    note: "Пост, рийлүүдийг Facebook эсвэл Instagram дээр монгол хэлээр үзээрэй.",
     home: "Нүүр",
     recipes: "Жор",
     articles: "Нийтлэл",
@@ -22,7 +49,7 @@ export const ui = {
     intro:
       "Гэр бүлээрээ хийж болох энгийн хоолны жор, өдөр тутмын дадлын тухай богино нийтлэлүүдийг эндээс уншаарай.",
     story:
-      "Эмээгийн буланд гал тогоондоо турших жор, өвөөгийн буланд хамтдаа өнгөрүүлэх цагийн тухай санаа хуваалцдаг. Жорын орц, алхам бүрийг монгол, герман хэлээр унших боломжтой.",
+      "Манай гэрийн аав гүйх дуртай. Бид сар бүр гэр бүлээрээ явган аялалд гардаг. Эмээ, өвөө хоёр ч заримдаа манай рийлд зочилдог.",
     minute: "мин",
     portions: "порц",
     menu: "Цэс",
@@ -42,6 +69,33 @@ export const ui = {
     back: "Буцах",
   },
   de: {
+    reels: "Reels",
+    recent: "Neue Reels",
+    posts: "Fotobeiträge",
+    allReels: "Alle Reels",
+    watch: "Reels ansehen",
+    language: "Auf Mongolisch",
+    couple: "Ein Paar beim gemeinsamen Abendessen",
+    kitchen: "Oma füllt in der Küche Suppe in eine Schüssel",
+    evening: "Oma und Opa trinken mit der Familie Tee",
+    play: "Animation abspielen",
+    pause: "Animation anhalten",
+    filter: "Nach Person filtern",
+    all: "Alle",
+    wife: "Ehefrau",
+    husband: "Ehemann",
+    grandmaName: "Oma",
+    grandpaName: "Opa",
+    oma: "Komm mit in Omas Küche und koch mit uns eine Suppe.",
+    opa: "Worauf kannst du beim Besuch deiner Eltern achten?",
+    read: "Zum Suppenrezept",
+    family: "Unsere Familie",
+    journal: "Unser Familientagebuch",
+    run: "Laufen",
+    hike: "Wandern",
+    signoff:
+      "Wir teilen unsere Familienrezepte und erzählen auf Mongolisch und Deutsch von unseren Wanderungen und Hobbys.",
+    note: "Auf Facebook und Instagram findest du die Beiträge und Reels auf Mongolisch.",
     home: "Startseite",
     recipes: "Rezepte",
     articles: "Beiträge",
@@ -61,7 +115,7 @@ export const ui = {
     intro:
       "Hier findest du einfache Rezepte für die ganze Familie und kurze Beiträge über Gewohnheiten im Alltag.",
     story:
-      "In Omas Küche findest du Rezepte zum Ausprobieren. In Opas Ecke sammeln wir Ideen für gemeinsame Zeit. Alle Zutaten und Schritte kannst du auf Mongolisch und Deutsch lesen.",
+      "Papa geht gerne laufen. Einmal im Monat gehen wir als Familie wandern. Auch Oma und Opa sind manchmal in unseren Reels dabei.",
     minute: "Min.",
     portions: "Portionen",
     menu: "Menü",
@@ -87,13 +141,16 @@ export const brand = "Эрүүл амьдралын хөтөч";
 export const nav = [
   "articles",
   "recipes",
+  "reels",
   "products",
   "about",
   "search",
 ] as const;
 export const url = (lang: Lang, id: string) =>
   id ? "/" + lang + "/" + id + "/" : lang === "mn" ? "/" : "/de/";
+export const topics = ["run", "hike"] as const;
 type Meta = {
+  topic?: (typeof topics)[number];
   title: string;
   group: "articles" | "recipes";
   time?: number;
@@ -107,9 +164,11 @@ export function entries(lang: Lang) {
     .filter(([path]) => path.includes("/" + lang + "/"))
     .map(([path, mod]) => {
       const slug = path.split("/").pop()!.slice(0, -3);
-      const { title, group, time, portions } = mod.frontmatter;
+      const { title, group, time, portions, topic } = mod.frontmatter;
       if (
         !title ||
+        (topic !== undefined &&
+          (group !== "articles" || !topics.includes(topic))) ||
         !mod.rawContent().trim() ||
         (group === "recipes" && (!time || !portions))
       )
@@ -118,6 +177,7 @@ export function entries(lang: Lang) {
         id: group + "/" + slug,
         title,
         group,
+        topic,
         time,
         portions,
         Content: mod.Content,
@@ -135,6 +195,7 @@ export function entries(lang: Lang) {
         id: "products/" + product.id,
         title: product.name + product[lang].suffix,
         group: "products" as const,
+        topic: undefined,
         product,
         photo: "",
         Content: null,

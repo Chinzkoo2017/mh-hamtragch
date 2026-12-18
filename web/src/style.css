@@ -215,26 +215,6 @@ h1 {
   transform: translateY(-2px);
   text-decoration: none;
 }
-.portrait {
-  position: relative;
-  width: 96%;
-  margin-top: 16px;
-}
-.portrait img,
-.portrait svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.portrait img {
-  mask-image:
-    radial-gradient(circle closest-side, black 88%, transparent 98%),
-    radial-gradient(ellipse 34% 39% at 50% 100%, black 95%, transparent 100%);
-}
-.portrait svg {
-  position: absolute;
-  inset: 0;
-}
 .block {
   padding: 42px 0 64px;
 }
@@ -314,8 +294,8 @@ small svg {
 .articles {
   background: #e8f1df;
 }
-.articles .grid:has(> img) {
-  grid-template-columns: 180px 1fr 1fr;
+.articles .grid {
+  grid-template-columns: 1fr 1fr;
   align-items: center;
 }
 .grid > img {
@@ -394,7 +374,7 @@ li::marker {
   padding: 0 16px;
   border-radius: 12px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1150px) {
   .toggle {
     display: flex;
     justify-content: center;
@@ -442,10 +422,7 @@ li::marker {
   .pitch span {
     margin: auto;
   }
-  .portrait {
-    width: min(94%, 390px);
-    margin: 12px auto 0;
-  }
+
   .button {
     margin-top: 32px;
     font-size: 17px;
@@ -480,7 +457,7 @@ li::marker {
   }
   .grid,
   .products .grid,
-  .articles .grid:has(> img) {
+  .articles .grid {
     grid-template-columns: 1fr;
   }
   .grid > img {

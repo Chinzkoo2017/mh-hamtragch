@@ -2,7 +2,26 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { load } from "cheerio";
 import assert from "node:assert/strict";
 const origin = "https://eruul-amidral.com";
-const social = "https://www.instagram.com/eruul.amidral.khutuch/";
+
+const ig = "https://www.instagram.com/eruul.amidral.khutuch/";
+const fb = "https://www.facebook.com/";
+const external = new Set([ig, fb + "profile.php?id=100063525612074"]);
+const items = JSON.parse(readFileSync("src/social.json", "utf8"));
+for (const item of items) {
+  assert.match(item.fb, /^\d+$/);
+  assert.match(item.ig, /^[a-zA-Z0-9_-]+$/);
+  assert(["reel", "post"].includes(item.kind));
+  for (const l of ["mn", "de"]) assert(item[l].title && item[l].summary);
+  external.add(
+    fb +
+      (item.kind === "post"
+        ? "photo.php?fbid=" + item.fb
+        : "reel/" + item.fb + "/"),
+  );
+  external.add(ig + (item.kind === "post" ? "p/" : "reel/") + item.ig + "/");
+}
+assert.equal(external.size, items.length * 2 + 2);
+
 const files = readdirSync("dist", { recursive: true }).map((f) =>
   f.replaceAll("\\", "/"),
 );
@@ -16,7 +35,14 @@ const allowed = [
   "soup.webp",
   "oats.webp",
   "tea.webp",
+  ...["couple", "evening", "kitchen"].flatMap((n) =>
+    ["mp4", "webp"].map((ext) => "family/" + n + "." + ext),
+  ),
+  ...["home", "knees", "desk", "soup", "ice", "milk", "stretch", "snow"].map(
+    (n) => "family/" + n + ".webp",
+  ),
 ];
+for (const file of allowed) assert(files.includes(file), file);
 const pages = new Map();
 for (const file of files) {
   if (!file.includes(".") || file.endsWith(".woff2")) continue;
@@ -36,15 +62,32 @@ for (const file of files) {
   const path = "/" + file.replace(/index\.html$/, "");
   const lang = path.startsWith("/de/") ? "de" : "mn";
   assert.equal($("html").attr("lang"), lang);
+  const isMH = /^\/(mn|de)\/products\//.test(path);
+  assert.equal(
+    /бизнес хамтрагчийн|Geschäftspartner von Marine Health/.test(raw),
+    isMH,
+    path,
+  );
+  assert.equal($("footer p").text().includes("Marine Health"), isMH, path);
+  if (["/", "/de/", "/mn/about/", "/de/about/"].includes(path))
+    assert.equal($(".journal .card").length, 2);
   assert.equal($("h1").length, 1);
-  assert.equal($("[name=robots]").attr("content"), file === "404.html" || path.endsWith("/404/") ? "noindex,nofollow" : "index,follow");
+  assert.equal(
+    $("[name=robots]").attr("content"),
+    file === "404.html" || path.endsWith("/404/")
+      ? "noindex,nofollow"
+      : "index,follow",
+  );
   assert.doesNotMatch(
     $("body").clone().find("script").remove().end().text(),
     blocked,
   );
   for (const node of $("a[href],link[href],img,script[src]").toArray()) {
     const href = $(node).attr("href") || $(node).attr("src");
-    if (href === social) continue;
+    if (external.has(href)) {
+      assert.equal($(node).attr("target"), "_blank");
+      continue;
+    }
     const u = new URL(href, origin + path);
     assert.equal(u.origin, origin);
     assert(!u.search);
@@ -87,6 +130,10 @@ assert.deepEqual(
   [...pages.keys()].map((p) => origin + p).sort(),
 );
 for (const lang of ["mn", "de"]) {
+  const archive = pages.get("/" + lang + "/reels/");
+  assert.equal(archive(".tile").length, items.length);
+  for (const href of external)
+    assert(archive('a[href="' + href + '"]').length, href);
   const list = pages.get("/" + lang + "/search/");
   const searchable = [...pages.keys()].filter(
     (p) => p.startsWith("/" + lang + "/") && p.split("/").length === 5,

@@ -85,6 +85,15 @@ try {
           await check("/" + lang + "/" + key + "/");
         }
       }
+
+      await open("reels");
+      assert.equal(await page.locator(".tile:visible").count(), 8);
+      await page.click('[data-person="grandma"]');
+      assert.equal(await page.locator(".tile:visible").count(), 1);
+      await swap();
+      assert.equal(await page.locator(".tile:visible").count(), 1);
+      await page.click('[data-person="all"]');
+
       await open("about");
       await open("search");
       const q = page.locator("#q");
@@ -95,12 +104,17 @@ try {
       assert.equal(await page.locator(".card:visible").count(), 1);
       await q.fill("AsHiTaBa");
       assert.equal(await page.locator(".card:visible").count(), 2);
+      await q.fill(lang === "mn" ? "МӨСТЭЙ" : "glatten");
+      assert.equal(await page.locator(".tile:visible").count(), 1);
+      await q.fill(lang === "mn" ? "ЯВГАН АЯЛАЛ" : "Familienwanderung");
+      assert.equal(await page.locator(".card:visible").count(), 1);
       await q.fill("xyz000");
+      assert.equal(await page.locator(".tile:visible").count(), 0);
       assert.equal(await page.locator(".card:visible").count(), 0);
       await page.keyboard.press("Tab");
       await page.keyboard.press("Enter");
       assert.equal(await q.inputValue(), "");
-      assert.equal(await page.locator(".card:visible").count(), 12);
+      assert.equal(await page.locator(".card:visible").count(), 14);
       await page.close();
       console.log(lang, width, "OK");
     }

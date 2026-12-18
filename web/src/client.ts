@@ -46,3 +46,79 @@ if (q) {
   };
   update();
 }
+
+// Keep offscreen scenes idle. A manual pause persists when scrolling.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+for (const box of document.querySelectorAll<HTMLElement>(".scene")) {
+  const video = box.querySelector("video")!;
+  const button = box.querySelector("button")!;
+  let enabled = !reduced.matches,
+    visible = false;
+  function reflect() {
+    const playing = !video.paused;
+    box.classList.toggle("playing", playing);
+    button.setAttribute(
+      "aria-label",
+      playing ? button.dataset.pause! : button.dataset.play!,
+    );
+  }
+  function sync() {
+    if (!enabled || !visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    if (!video.src) video.src = video.dataset.src!;
+    video.muted = true;
+    video.play().catch(reflect);
+  }
+  video.onplaying = video.onpause = reflect;
+  video.onerror = () => {
+    button.hidden = true;
+  };
+  button.hidden = false;
+  button.onclick = () => {
+    enabled = video.paused;
+    sync();
+  };
+  reduced.addEventListener("change", () => {
+    enabled = !reduced.matches;
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(box);
+}
+const filters = document.querySelectorAll<HTMLButtonElement>("[data-person]");
+function filter(person: string) {
+  for (const b of filters)
+    b.setAttribute("aria-pressed", String(b.dataset.person === person));
+  for (const section of document.querySelectorAll<HTMLElement>(".feed")) {
+    for (const item of section.querySelectorAll<HTMLElement>(".tile")) {
+      item.hidden =
+        person !== "all" && !item.dataset.people!.split(" ").includes(person);
+    }
+    section.hidden = !section.querySelector(".tile:not([hidden])");
+  }
+  const query = person === "all" ? "" : "?person=" + person;
+  const target =
+    location.hash && document.getElementById(location.hash.slice(1));
+  history.replaceState(
+    null,
+    "",
+    location.pathname + query + (target && !target.hidden ? location.hash : ""),
+  );
+  document.querySelectorAll<HTMLAnchorElement>(".langs a").forEach((a) => {
+    a.search = query;
+    a.hash = location.hash;
+  });
+}
+if (filters.length) {
+  const selected = new URLSearchParams(location.search).get("person");
+  filter(
+    Array.from(filters).find((b) => b.dataset.person === selected)?.dataset
+      .person || "all",
+  );
+  filters.forEach((b) => (b.onclick = () => filter(b.dataset.person!)));
+}

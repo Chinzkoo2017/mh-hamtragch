@@ -1,0 +1,310 @@
+---
+import "./style.css";
+import Icon from "./Icon.astro";
+import { ui, brand, entries, nav, languages, url, type Lang } from "./site";
+interface Props {
+  lang: Lang;
+  id: string;
+  fallback?: boolean;
+}
+const { lang, id, fallback } = Astro.props;
+const t = ui[lang],
+  all = entries(lang),
+  current = all.find((e) => e.id === id);
+const link = (key: string) => url(lang, key);
+const absolute = (key: string) => new URL(key, Astro.site);
+const home = !id,
+  group = current?.group;
+const title =
+  current?.title ||
+  (home
+    ? t.slogan.join(" ")
+    : id === "404"
+      ? t.missing
+      : t[id as (typeof nav)[number]]);
+const Content = current?.Content,
+  product = current?.product;
+const desc = product
+  ? product[lang].pack
+  : current
+    ? title + " · " + t[group!]
+    : id === "products"
+      ? t.partner
+      : t.intro;
+const back = group || "";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content={import.meta.env.DEV || id === "404" ? "noindex,nofollow" : "index,follow"} />
+    <title>{title} · {brand}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/leaf.svg" />
+    <link rel="canonical" href={absolute(link(id))} />
+    {languages.map((l) => (
+      <link rel="alternate" hreflang={l} href={absolute(url(l, id))} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute(url("mn", id))} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:type" content={Content ? "article" : "website"} />
+    <meta property="og:locale" content={lang === "mn" ? "mn_MN" : "de_DE"} />
+    <meta property="og:url" content={absolute(link(id))} />
+    <meta
+      property="og:image"
+      content={absolute(current?.photo || "/grandma.webp")}
+    />
+    <meta property="og:image:alt" content={current?.photo ? title : t.altMa} />
+    {fallback && <script is:inline>
+      if (
+        location.pathname.startsWith("/de/") &&
+        location.pathname != "/de/404/"
+      )
+        location.replace("/de/404/");
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={link("")}>
+          <img src="/leaf.svg" alt="" width="47" height="47" />
+          {brand}
+        </a>
+        <button
+          class="toggle"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label={t.menu}
+        >
+          <Icon name="menu" />
+        </button>
+        <nav id="nav" aria-label={t.menu}>
+          {nav.map((key) => (
+            <a aria-current={id === key ? "page" : undefined} href={link(key)}>
+              {key === "search" && <Icon name="search" />}
+              {t[key]}
+            </a>
+          ))}
+        </nav>
+        <div class="langs">
+          {languages.map((l, i) => (
+            <a
+              lang={l}
+              aria-label={i ? "Deutsch" : "Монгол"}
+              aria-current={lang === l ? "true" : undefined}
+              href={url(l, id)}
+            >
+              <span>{i ? "Deutsch" : "Монгол"}</span>
+              <b>{l.toUpperCase()}</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      {home ? (
+        <section class="hero">
+          <div class="wrap split">
+            <div class="pitch">
+              <h1>
+                {t.slogan.map((line) => (
+                  <span>{line} </span>
+                ))}
+              </h1>
+              <a class="button" href={link("recipes")}>
+                {t.discover}
+                <Icon name="arrow" />
+              </a>
+            </div>
+            <div class="portrait">
+              <img
+                src="/grandma.webp"
+                alt={t.altMa}
+                width="900"
+                height="900"
+                fetchpriority="high"
+              />
+              <svg aria-hidden="true" viewBox="0 0 500 500" fill="none">
+                <path
+                  d="M87 121l-23-18m41-4-10-28m-21 77-30-4M429 265l21-19m-12 44 31-4"
+                  stroke="#edaf30"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M394 106C353 66 418 51 415 85C446 52 467 109 394 121Z"
+                  fill="#fffaf0"
+                />
+                <g stroke="#3C826E" stroke-width="4" stroke-linecap="round">
+                  <path d="M99 416q-16-75-59-111m358 126q8-56 67-103" />
+                </g>
+                <path
+                  fill="#78AA96"
+                  d="M70 342Q16 340 9 286q53 6 61 56M86 374q-50 13-72-25 43-8 72 25M88 373q-20-45 16-76 6 46-16 76M431 364q2-58 56-62-4 49-56 62"
+                />
+                <path
+                  fill="#3C826E"
+                  d="M95 403q-48 21-71-9 47-17 71 9M405 400q-26-26-9-67 31 25 9 67M405 400q28-44 78-35-27 43-78 35"
+                />
+              </svg>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <div class="wrap inner">
+          <a class="back" href={link(back)}>
+            <Icon name="arrow" />
+            {back ? t[back] : t.home}
+          </a>
+          <h1>{title}</h1>
+          {id === "about" && (
+            <>
+              <p>{t.intro}</p>
+              <p>{t.story}</p>
+              <a
+                class="textlink"
+                href="https://www.instagram.com/eruul.amidral.khutuch/"
+              >
+                Instagram · @eruul.amidral.khutuch
+              </a>
+            </>
+          )}
+          {id === "search" && (
+            <form role="search">
+              <label for="q">{t.placeholder}</label>
+              <div class="field">
+                <Icon name="search" />
+                <input id="q" name="q" type="search" autocomplete="off" />
+                <button type="reset">{t.clear}</button>
+              </div>
+              <p role="status" data-none={t.empty} data-count={t.results}></p>
+            </form>
+          )}
+          {current && (
+            <article>
+              {current.photo && (
+                <>
+                  <p>
+                    {current.time} {t.minute} · {current.portions} {t.portions}
+                  </p>
+                  <img
+                    width="718"
+                    height="720"
+                    src={current.photo}
+                    alt={title}
+                  />
+                </>
+              )}
+              {Content && <Content />}
+              {product && (
+                <>
+                  <h2>{t.pack}</h2>
+                  <p>{product[lang].pack}</p>
+                  <p>{t.warning}</p>
+                  <h2>{t.source}</h2>
+                  <p>
+                    {t.label} · {product.id}
+                    <br />
+                    {t.checked}{" "}
+                    <time datetime={product.checked}>{product.checked}</time>
+                  </p>
+                </>
+              )}
+              <a class="back" href={link(back)}>
+                <Icon name="arrow" />
+                {t.back}
+              </a>
+            </article>
+          )}
+        </div>
+      )}
+      {(["recipes", "articles", "products"] as const).map(
+        (key) =>
+          (home || id === key || id === "search") && (
+            <section class:list={["block", key, { compact: !home }]}>
+              <div class="wrap">
+                {home && key === "products" ? (
+                  <a class="textlink" href={link(key)}>
+                    {t.directory}
+                    <Icon name="arrow" />
+                  </a>
+                ) : (
+                  <>
+                    {home && (
+                      <div class="row">
+                        <h2>
+                          <i>
+                            <Icon name={key === "recipes" ? "bowl" : "book"} />
+                          </i>
+                          {key === "recipes" ? t.grandma : t.grandpa}
+                        </h2>
+                        <a class="textlink" href={link(key)}>
+                          {key === "recipes" ? t.allRecipes : t.allArticles}
+                          <Icon name="arrow" />
+                        </a>
+                      </div>
+                    )}
+                    {id === "search" && <h2>{t[key]}</h2>}
+                    <div class="grid">
+                      {key === "articles" && id !== "search" && (
+                        <img
+                          loading="lazy"
+                          src="/grandpa.webp"
+                          width="900"
+                          height="900"
+                          alt={t.altPa}
+                        />
+                      )}
+                      {all
+                        .filter((e) => e.group === key)
+                        .map((e) => (
+                          <a
+                            class="card"
+                            data-title={e.title}
+                            href={link(e.id)}
+                          >
+                            {e.photo && (
+                              <img
+                                loading="lazy"
+                                width="718"
+                                height="720"
+                                src={e.photo}
+                                alt={e.title}
+                              />
+                            )}
+                            <div>
+                              <strong>{e.title}</strong>
+                              {!!e.time && (
+                                <small>
+                                  <Icon name="time" />
+                                  {e.time} {t.minute} · {e.portions}{" "}
+                                  {t.portions}
+                                </small>
+                              )}
+                              <Icon name="arrow" />
+                            </div>
+                          </a>
+                        ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            </section>
+          ),
+      )}
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>{t.partner}</p>
+      </div>
+    </footer>
+    <script src="./client.ts"></script>
+  </body>
+</html>

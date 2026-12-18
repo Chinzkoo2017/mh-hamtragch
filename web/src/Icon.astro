@@ -1,0 +1,27 @@
+---
+const paths = {
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6",
+  menu: "M3 5h18M3 12h18M3 19h18",
+  time: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2",
+  bowl: "M2 12h20q-1 8-10 8T2 12M9 22h6M7 9c3-3-3-3 0-6m5 6c3-3-3-4 0-7m5 7c3-3-3-3 0-6",
+  book: "M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14",
+};
+interface Props {
+  name: keyof typeof paths;
+}
+---
+
+<svg
+  aria-hidden="true"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={paths[Astro.props.name]} />
+</svg>

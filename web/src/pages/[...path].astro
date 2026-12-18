@@ -1,0 +1,18 @@
+---
+import { languages, ids } from "../site";
+import Page from "../Page.astro";
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    [...ids(lang), "404"].map((id) => ({
+      params: {
+        path:
+          [lang === "mn" && !id ? "" : lang, id].filter(Boolean).join("/") ||
+          undefined,
+      },
+      props: { lang, id },
+    })),
+  );
+}
+---
+
+<Page {...Astro.props} />

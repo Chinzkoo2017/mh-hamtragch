@@ -1,0 +1,121 @@
+[
+  {
+    "id": "154",
+    "name": "ASHITABA",
+    "source": [
+      "154.webp",
+      "154-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Ногоон капсултай бор сав, шар ногоон хайрцаг."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Braune Dose mit grünen Kapseln und gelbgrüner Schachtel."
+    }
+  },
+  {
+    "id": "121",
+    "name": "Cardio Marine",
+    "source": [
+      "121.webp",
+      "121-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Цагаан капсултай бор сав, нил ягаан шошго."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Braune Dose mit weißen Kapseln und violettem Etikett."
+    }
+  },
+  {
+    "id": "214",
+    "name": "Squalen Premium",
+    "source": [
+      "214.webp",
+      "214-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Тунгалаг капсултай бор сав, цэнхэр шошго."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Braune Dose mit durchsichtigen Kapseln und blauem Etikett."
+    }
+  },
+  {
+    "id": "104",
+    "name": "Iodium Kelp",
+    "source": [
+      "104.webp",
+      "104-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Бор сав, шар болон оюу ногоон өнгийн шошго."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Braune Dose mit gelbem und türkisfarbenem Etikett."
+    }
+  },
+  {
+    "id": "106",
+    "name": "Artro Marine",
+    "source": [
+      "106.webp",
+      "106-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Цагаан капсултай бор сав. Шошгон дээр MSM гэсэн тэмдэглэгээтэй."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Braune Dose mit weißen Kapseln. Auf dem Etikett steht der Zusatz MSM."
+    }
+  },
+  {
+    "id": "282",
+    "name": "MH Collagen",
+    "source": [
+      "282.webp",
+      "282-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": "",
+      "pack": "Өргөн хар тагтай сав, ягаан цэцэгтэй шошго."
+    },
+    "de": {
+      "suffix": "",
+      "pack": "Dose mit breitem schwarzem Deckel und rosa Blüten auf dem Etikett."
+    }
+  },
+  {
+    "id": "2028",
+    "name": "ASHITABA",
+    "source": [
+      "2028.webp",
+      "2028-m1.webp"
+    ],
+    "checked": "2026-12-18",
+    "mn": {
+      "suffix": " шүдний оо",
+      "pack": "Шүд арчилгааны оо. Цагаан тагтай оюу ногоон шахдаг савтай."
+    },
+    "de": {
+      "suffix": " Zahnpasta",
+      "pack": "Zahnpasta in einer türkisfarbenen Tube mit weißem Deckel."
+    }
+  }
+]

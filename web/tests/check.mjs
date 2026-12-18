@@ -30,6 +30,7 @@ const blocked =
   /[₮€$£¥₽]|800[ ,.]?000|MNT|EUR\b|\bref=|chinzoo|qpay|m\.me|eruul\.amidral\.hutuch|schema\.org\/(?:Product|Offer|Order)|"(?:Product|Offer|Order)"|checkout|countdown|sponsorcode|referral|үнэ|хямдрал|захиал|худалд|сагс|урамшуул|эдгээнэ|эмчилнэ|тоолуур|Preis|Rabatt|jetzt kaufen|kaufen|bestell|heilt|Warenkorb|versand|Gutschein/iu;
 const allowed = [
   "leaf.svg",
+  "hills.svg",
   "grandma.webp",
   "grandpa.webp",
   "soup.webp",

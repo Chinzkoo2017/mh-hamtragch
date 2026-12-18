@@ -139,8 +139,8 @@ nav a {
 }
 .hero {
   background:
-    radial-gradient(ellipse at 75% 55%, #fff0d9, transparent 65%),
-    linear-gradient(var(--paper), #fff1dc);
+    url("/hills.svg") center bottom / 100% 58% no-repeat,
+    linear-gradient(var(--paper), var(--cream));
   position: relative;
   overflow: hidden;
 }
@@ -490,6 +490,9 @@ li::marker {
   }
   .row a svg {
     width: 16px;
+  }
+  .hero {
+    background-size: 154% 55%, auto;
   }
   .hero:after {
     bottom: -78px;

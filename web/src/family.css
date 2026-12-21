@@ -465,7 +465,7 @@
 }
 [data-season="winter"] .hero {
   background:
-    url("/hills-winter.svg") center bottom / max(100%, 1440px) auto no-repeat,
+    url("/village-winter.svg") center bottom / max(100%, 1440px) auto no-repeat,
     linear-gradient(var(--night), #1c4a57 48%, #55858f 78%);
 }
 [data-season="winter"] .hero:after {
@@ -576,7 +576,7 @@
   pointer-events: none;
   animation: sparkle 4.2s ease-in-out infinite;
 }
-/* Same box as the hills-winter background, so the overlay lines up at any width. */
+/* Same box as the village-winter background, so the overlay lines up at any width. */
 .village {
   position: absolute;
   bottom: 0;
@@ -713,7 +713,7 @@ footer p.holiday-note {
 @media (max-width: 760px) {
   [data-season="winter"] .hero {
     background:
-      url("/hills-winter-small.svg") center bottom / max(100%, 440px) auto
+      url("/village-winter-small.svg") center bottom / max(100%, 440px) auto
         no-repeat,
       linear-gradient(var(--night), #1c4a57 48%, #55858f 82%);
   }

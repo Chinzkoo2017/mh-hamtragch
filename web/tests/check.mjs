@@ -50,8 +50,8 @@ const blocked =
 const allowed = [
   "leaf.svg",
   "hills.svg",
-  "hills-winter.svg",
-  "hills-winter-small.svg",
+  "village-winter.svg",
+  "village-winter-small.svg",
   "grandma.webp",
   "grandpa.webp",
   "soup.webp",

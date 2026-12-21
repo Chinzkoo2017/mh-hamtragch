@@ -439,52 +439,95 @@
   }
 }
 
-/* Seasonal winter / Weihnachtszeit theme (toggled via `season` in site.ts) */
+/* Seasonal winter / Weihnachtszeit & New Year theme (toggled via `season` in site.ts) */
 [data-season="winter"] header {
   border-top: 3px solid var(--green);
   background: linear-gradient(
     90deg,
-    #fff6e2 0%,
-    var(--paper) 26%,
-    var(--paper) 74%,
-    #fff6e2 100%
+    #fff3d4 0%,
+    var(--paper) 28%,
+    var(--paper) 72%,
+    #fff3d4 100%
   );
 }
 [data-season="winter"] .hero {
   background:
-    url("/hills-winter.svg") center bottom / 100% 58% no-repeat,
-    linear-gradient(#f8f7f1, #f6efe0 58%, #f1e6cf);
+    url("/hills-winter.svg") center bottom / 100% 62% no-repeat,
+    linear-gradient(180deg, #e7f0f0 0%, #f5f1e4 52%, #f4e4c2 100%);
+  padding-top: 26px;
 }
 [data-season="winter"] .portrait:before {
-  background: linear-gradient(145deg, #d8ece4, #c3ddd4);
-  box-shadow: 0 0 0 2px #ffd66666;
+  background: linear-gradient(145deg, #d0e7de, #b6d6cb);
+  box-shadow:
+    0 0 0 2.5px #ffd66688,
+    0 12px 32px #1e463c18;
 }
 [data-season="winter"] .rays {
-  animation: winter-twinkle 4.2s ease-in-out infinite;
+  width: 21%;
+  top: -1%;
+  right: -1%;
+  animation: winter-twinkle 3.4s ease-in-out infinite;
+}
+[data-season="winter"] .sprig {
+  width: 29%;
+  left: -14%;
 }
 [data-season="winter"] footer {
   border-top-color: #dec694;
+  background: linear-gradient(180deg, #fdf6ea, #faf0dc);
+}
+.holiday-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--green);
+}
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(56px, 7.2vw, 98px);
+  pointer-events: none;
+  z-index: 2;
+}
+.garland .bulb-a {
+  animation: winter-bulb 2.1s ease-in-out infinite;
+}
+.garland .bulb-b {
+  animation: winter-bulb 2.7s ease-in-out infinite 0.7s;
+}
+.garland .bulb-c {
+  animation: winter-bulb 3.2s ease-in-out infinite 1.4s;
 }
 .greeting {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   max-width: 100%;
-  padding: 7px 16px;
+  padding: 8px 18px;
   margin-bottom: 18px;
   border-radius: 999px;
-  background: #fffaf0eb;
-  border: 1px solid #dec694;
+  background: linear-gradient(180deg, #fffdf7, #fff4dc);
+  border: 1.5px solid #e0be78;
   color: var(--green);
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   line-height: 1.3;
-  box-shadow: 0 2px 12px #5837090d;
+  box-shadow:
+    0 3px 14px #c79a3b22,
+    inset 0 1px 0 #ffffff;
 }
 .greeting svg {
   flex-shrink: 0;
-  color: #c44536;
+}
+[data-season="winter"] .split {
+  position: relative;
+  z-index: 1;
 }
 .snow {
   position: absolute;
@@ -495,62 +538,87 @@
 }
 .snow span {
   position: absolute;
-  top: -14px;
-  width: 7px;
-  height: 7px;
+  top: -18px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 38%, #cde2e099 72%, #ffffff00 100%);
-  box-shadow: 0 0 4px #9fc2bf66;
-  animation: winter-snow 13s linear infinite;
+  background: radial-gradient(circle, #ffffff 42%, #b9d7d4b8 75%, #ffffff00 100%);
+  box-shadow: 0 0 6px #ffffffcc;
+  animation: winter-snow 12s linear infinite;
 }
-.snow span:nth-child(1) { left: 5%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -2s; --drift: 16px; --o: 0.72; }
-.snow span:nth-child(2) { left: 12%; width: 9px; height: 9px; animation-duration: 15s; animation-delay: -8s; --drift: -18px; --o: 0.62; }
-.snow span:nth-child(3) { left: 20%; width: 5px; height: 5px; animation-duration: 11s; animation-delay: -4s; --drift: 14px; --o: 0.8; }
-.snow span:nth-child(4) { left: 28%; width: 8px; height: 8px; animation-duration: 16s; animation-delay: -11s; --drift: -12px; --o: 0.58; }
-.snow span:nth-child(5) { left: 36%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: -6s; --drift: 22px; --o: 0.74; }
-.snow span:nth-child(6) { left: 45%; width: 7px; height: 7px; animation-duration: 14s; animation-delay: -1s; --drift: -16px; --o: 0.66; }
-.snow span:nth-child(7) { left: 53%; width: 5px; height: 5px; animation-duration: 10.5s; animation-delay: -7s; --drift: 18px; --o: 0.78; }
-.snow span:nth-child(8) { left: 61%; width: 9px; height: 9px; animation-duration: 17s; animation-delay: -12s; --drift: -20px; --o: 0.56; }
-.snow span:nth-child(9) { left: 69%; width: 6px; height: 6px; animation-duration: 12.5s; animation-delay: -3s; --drift: 12px; --o: 0.72; }
-.snow span:nth-child(10) { left: 76%; width: 8px; height: 8px; animation-duration: 15.5s; animation-delay: -9s; --drift: -14px; --o: 0.64; }
-.snow span:nth-child(11) { left: 83%; width: 5px; height: 5px; animation-duration: 11.5s; animation-delay: -5s; --drift: 16px; --o: 0.78; }
-.snow span:nth-child(12) { left: 89%; width: 7px; height: 7px; animation-duration: 14.5s; animation-delay: -10s; --drift: -18px; --o: 0.68; }
-.snow span:nth-child(13) { left: 95%; width: 6px; height: 6px; animation-duration: 13.5s; animation-delay: -1.5s; --drift: -12px; --o: 0.7; }
-.snow span:nth-child(14) { left: 40%; width: 8px; height: 8px; animation-duration: 16.5s; animation-delay: -13s; --drift: 14px; --o: 0.55; }
+.snow span:nth-child(odd) {
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 9px #9ec3c066;
+}
+.snow span:nth-child(1) { left: 3%; width: 7px; height: 7px; animation-duration: 11s; animation-delay: -2s; --drift: 18px; --o: 0.9; }
+.snow span:nth-child(2) { left: 8%; width: 11px; height: 11px; animation-duration: 14s; animation-delay: -8s; --drift: -20px; --o: 0.78; }
+.snow span:nth-child(3) { left: 14%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -4s; --drift: 14px; --o: 0.92; }
+.snow span:nth-child(4) { left: 19%; width: 9px; height: 9px; animation-duration: 15s; animation-delay: -11s; --drift: -16px; --o: 0.74; }
+.snow span:nth-child(5) { left: 25%; width: 7px; height: 7px; animation-duration: 12s; animation-delay: -6s; --drift: 22px; --o: 0.88; }
+.snow span:nth-child(6) { left: 31%; width: 10px; height: 10px; animation-duration: 13.5s; animation-delay: -1s; --drift: -18px; --o: 0.82; }
+.snow span:nth-child(7) { left: 36%; width: 6px; height: 6px; animation-duration: 9.5s; animation-delay: -7s; --drift: 18px; --o: 0.9; }
+.snow span:nth-child(8) { left: 42%; width: 11px; height: 11px; animation-duration: 16s; animation-delay: -12s; --drift: -22px; --o: 0.76; }
+.snow span:nth-child(9) { left: 48%; width: 7px; height: 7px; animation-duration: 11.5s; animation-delay: -3s; --drift: 15px; --o: 0.86; }
+.snow span:nth-child(10) { left: 53%; width: 9px; height: 9px; animation-duration: 14.5s; animation-delay: -9s; --drift: -16px; --o: 0.8; }
+.snow span:nth-child(11) { left: 58%; width: 6px; height: 6px; animation-duration: 10.5s; animation-delay: -5s; --drift: 18px; --o: 0.92; }
+.snow span:nth-child(12) { left: 64%; width: 10px; height: 10px; animation-duration: 13s; animation-delay: -10s; --drift: -20px; --o: 0.8; }
+.snow span:nth-child(13) { left: 69%; width: 7px; height: 7px; animation-duration: 12.5s; animation-delay: -1.5s; --drift: 14px; --o: 0.86; }
+.snow span:nth-child(14) { left: 74%; width: 9px; height: 9px; animation-duration: 15.5s; animation-delay: -13s; --drift: -15px; --o: 0.76; }
+.snow span:nth-child(15) { left: 79%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -3.5s; --drift: 16px; --o: 0.9; }
+.snow span:nth-child(16) { left: 84%; width: 11px; height: 11px; animation-duration: 16.5s; animation-delay: -8.5s; --drift: -20px; --o: 0.78; }
+.snow span:nth-child(17) { left: 89%; width: 7px; height: 7px; animation-duration: 11.5s; animation-delay: -4.5s; --drift: 14px; --o: 0.88; }
+.snow span:nth-child(18) { left: 94%; width: 9px; height: 9px; animation-duration: 14s; animation-delay: -11.5s; --drift: -18px; --o: 0.82; }
+.snow span:nth-child(19) { left: 11%; width: 8px; height: 8px; animation-duration: 13s; animation-delay: -5.5s; --drift: 20px; --o: 0.82; }
+.snow span:nth-child(20) { left: 28%; width: 6px; height: 6px; animation-duration: 10.8s; animation-delay: -9.5s; --drift: -14px; --o: 0.9; }
+.snow span:nth-child(21) { left: 45%; width: 8px; height: 8px; animation-duration: 12.8s; animation-delay: -6.5s; --drift: 16px; --o: 0.84; }
+.snow span:nth-child(22) { left: 61%; width: 7px; height: 7px; animation-duration: 11.2s; animation-delay: -2.8s; --drift: -16px; --o: 0.88; }
+.snow span:nth-child(23) { left: 77%; width: 8px; height: 8px; animation-duration: 13.8s; animation-delay: -7.5s; --drift: 18px; --o: 0.84; }
+.snow span:nth-child(24) { left: 97%; width: 6px; height: 6px; animation-duration: 10.2s; animation-delay: -0.8s; --drift: -12px; --o: 0.88; }
 @keyframes winter-snow {
   0% {
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
-  12% {
-    opacity: var(--o, 0.72);
+  10% {
+    opacity: var(--o, 0.85);
   }
   88% {
-    opacity: var(--o, 0.68);
+    opacity: var(--o, 0.8);
   }
   100% {
-    transform: translate3d(var(--drift, 16px), 680px, 0);
+    transform: translate3d(var(--drift, 16px), 700px, 0);
     opacity: 0;
   }
 }
 @keyframes winter-twinkle {
   0%,
   100% {
-    opacity: 0.96;
+    opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.7;
-    transform: scale(0.95);
+    opacity: 0.62;
+    transform: scale(0.93);
+  }
+}
+@keyframes winter-bulb {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
   }
 }
 @media (max-width: 760px) {
   [data-season="winter"] .hero {
-    background-size: 154% 55%, auto;
+    background-size: 160% 56%, auto;
+    padding-top: 22px;
   }
   .greeting {
     font-size: 13.5px;
-    padding: 6px 14px;
+    padding: 7px 14px;
     margin: 0 auto 16px;
     border-radius: 20px;
     text-align: center;
@@ -560,7 +628,11 @@
   .snow {
     display: none;
   }
-  [data-season="winter"] .rays {
+  [data-season="winter"] .rays,
+  .garland .bulb-a,
+  .garland .bulb-b,
+  .garland .bulb-c {
     animation: none !important;
+    opacity: 0.92;
   }
 }

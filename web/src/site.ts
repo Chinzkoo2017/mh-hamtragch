@@ -4,7 +4,9 @@ import type { MarkdownInstance } from "astro";
 export const season: "default" | "winter" = "winter";
 export const ui = {
   mn: {
-    festive: "Шинэ жилийн мэнд · Өвлийн дулаан өдрүүд",
+    festive: "Шинэ он 2027 · Баярын мэнд хүргэе!",
+    holidayWish:
+      "Шинэ ондоо эрүүл энх, аз жаргал дүүрэн байхыг хүсэн ерөөе — 2027",
     reels: "Рийлс",
     recent: "Сүүлийн рийлүүд",
     posts: "Зурагт постууд",
@@ -72,7 +74,9 @@ export const ui = {
     back: "Буцах",
   },
   de: {
-    festive: "Frohe Weihnachtszeit · Gemütliche Wintertage",
+    festive: "Frohe Weihnachtszeit & frohes neues Jahr 2027!",
+    holidayWish:
+      "Wir wünschen dir eine frohe Weihnachtszeit und ein gesundes neues Jahr 2027",
     reels: "Reels",
     recent: "Neue Reels",
     posts: "Fotobeiträge",

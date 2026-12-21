@@ -49,3 +49,12 @@ npm run dev
 ## Улирлын өнгө аяс (Шинэ жил / Weihnachtszeit)
 
 `src/site.ts` файлын эхэнд байрлах `season` тохиргоог `"winter"` болговол цастай уулс (`public/hills-winter.svg`), гацуурын мөчир, алтлаг одод, намуун будрах цас, хоёр хэлний баярын мэндчилгээ идэвхжинэ (`prefers-reduced-motion: reduce` үед хөдөлгөөн зогсоно). Баяр дуусахаар `"default"` болгоход энгийн загвар руу буцна.
+
+## Туршилтын сайт
+
+site-v2 руу push хийх бүрд Web build and checks нь эхлээд ердийн build, дараа нь SITE_PREVIEW=1 тохиргоотой тусдаа build шалгана. Pull request зөвхөн шалгалт ажиллуулна. Тест давсан туршилтын web/dist гаралтыг Chinzkoo2017/mh-hamtragch-preview репозиторын Pages сайтад байршуулна. Үндсэн mh-hamtragch репозиторын main салбарт бичихгүй.
+
+- https://preview.eruul-amidral.com/ болон /de/ нь нийтэд нээлттэй, noindex,nofollow тохиргоотой. Нууц мэдээлэл байрлуулахгүй.
+- /revision.txt файлаас тухайн build-ийн site-v2 commit SHA-г харна.
+- PREVIEW_DEPLOY_KEY нь site-v2-preview орчинд хадгалагдана. Зөвхөн preview репозиторын deploy key-г ашиглана.
+- Локал туршилтад web/ дотор PowerShell-оос `$env:SITE_PREVIEW="1"; npm test` ажиллуулна. Дараа нь `Remove-Item Env:SITE_PREVIEW` хийж ердийн build рүү шилжинэ.

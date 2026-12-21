@@ -3,7 +3,6 @@ name: Web build and checks
 on:
   push:
     branches: [site-v2]
-    paths: ["web/**", ".github/workflows/web-check.yml"]
   pull_request:
     branches: [site-v2]
     paths: ["web/**", ".github/workflows/web-check.yml"]
@@ -24,6 +23,8 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -31,8 +32,52 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm test
+      - name: Build and verify the non-indexable preview
+        env:
+          SITE_PREVIEW: "1"
+        run: npm run build && node tests/check.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: web-dist
           path: web/dist
+          if-no-files-found: error
           retention-days: 7
+
+  preview:
+    needs: check
+    if: github.repository == 'Chinzkoo2017/mh-hamtragch' && github.ref == 'refs/heads/site-v2' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: site-v2-preview
+      url: https://preview.eruul-amidral.com/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+      - name: Check preview files
+        run: |
+          test -f dist/index.html && test -f dist/de/index.html
+          grep -q 'noindex,nofollow' dist/index.html
+          grep -q 'https://preview.eruul-amidral.com/' dist/index.html
+          test -z "$(find dist -type l -o -name '.git*')"
+      - uses: actions/checkout@v4
+        with:
+          repository: Chinzkoo2017/mh-hamtragch-preview
+          ref: main
+          path: published
+          ssh-key: ${{ secrets.PREVIEW_DEPLOY_KEY }}
+      - name: Publish only to the separate preview repository
+        run: |
+          printf '%s\n' 'preview.eruul-amidral.com' > dist/CNAME
+          touch dist/.nojekyll
+          printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
+          rsync -a --delete --exclude='.git' dist/ published/
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Preview site-v2 at $GITHUB_SHA"
+            git push origin HEAD:main
+          fi

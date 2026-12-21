@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { load } from "cheerio";
 import assert from "node:assert/strict";
-const origin = "https://eruul-amidral.com";
+const preview = process.env.SITE_PREVIEW === "1";
+const origin = preview ? "https://preview.eruul-amidral.com" : "https://eruul-amidral.com";
 
 const ig = "https://www.instagram.com/eruul.amidral.khutuch/";
 const fb = "https://www.facebook.com/";
@@ -102,7 +103,7 @@ for (const file of files) {
   assert.equal($("h1").length, 1);
   assert.equal(
     $("[name=robots]").attr("content"),
-    file === "404.html" || path.endsWith("/404/")
+    preview || file === "404.html" || path.endsWith("/404/")
       ? "noindex,nofollow"
       : "index,follow",
   );

@@ -56,7 +56,7 @@ const isMH = id === "products" || group === "products";
     <meta
       name="robots"
       content={
-        import.meta.env.DEV || id === "404"
+        import.meta.env.DEV || Astro.site?.hostname === "preview.eruul-amidral.com" || id === "404"
           ? "noindex,nofollow"
           : "index,follow"
       }

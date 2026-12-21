@@ -51,6 +51,7 @@ const allowed = [
   "leaf.svg",
   "hills.svg",
   "hills-winter.svg",
+  "hills-winter-small.svg",
   "grandma.webp",
   "grandpa.webp",
   "soup.webp",

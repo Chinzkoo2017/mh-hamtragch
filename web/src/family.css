@@ -439,200 +439,311 @@
   }
 }
 
-/* Seasonal winter / Weihnachtszeit & New Year theme (toggled via `season` in site.ts) */
-[data-season="winter"] header {
-  border-top: 3px solid var(--green);
-  background: linear-gradient(
-    90deg,
-    #fff3d4 0%,
-    var(--paper) 28%,
-    var(--paper) 72%,
-    #fff3d4 100%
-  );
+/* Winter night theme (toggled via `season` in site.ts) */
+[data-season="winter"] {
+  --night: #0e2731;
+  --glow: #ffd27a;
+  --snow: #f4fafa;
+}
+.night {
+  background: var(--night);
+  border-bottom-color: transparent;
+}
+.night .brand,
+.night .toggle,
+.night .langs a,
+.night .langs [aria-current] {
+  color: var(--snow);
+}
+.night .langs [aria-current] {
+  text-decoration-color: var(--glow);
+}
+.night :focus-visible,
+[data-season="winter"] .hero :focus-visible,
+[data-season="winter"] footer :focus-visible {
+  outline-color: var(--glow);
 }
 [data-season="winter"] .hero {
   background:
-    url("/hills-winter.svg") center bottom / 100% 62% no-repeat,
-    linear-gradient(180deg, #e7f0f0 0%, #f5f1e4 52%, #f4e4c2 100%);
-  padding-top: 26px;
+    url("/hills-winter.svg") center bottom / max(100%, 1440px) auto no-repeat,
+    linear-gradient(var(--night), #1c4a57 48%, #55858f 78%);
 }
-[data-season="winter"] .portrait:before {
-  background: linear-gradient(145deg, #d0e7de, #b6d6cb);
-  box-shadow:
-    0 0 0 2.5px #ffd66688,
-    0 12px 32px #1e463c18;
-}
-[data-season="winter"] .rays {
-  width: 21%;
-  top: -1%;
-  right: -1%;
-  animation: winter-twinkle 3.4s ease-in-out infinite;
-}
-[data-season="winter"] .sprig {
-  width: 29%;
-  left: -14%;
-}
-[data-season="winter"] footer {
-  border-top-color: #dec694;
-  background: linear-gradient(180deg, #fdf6ea, #faf0dc);
-}
-.holiday-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--green);
-}
-.garland {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: clamp(56px, 7.2vw, 98px);
-  pointer-events: none;
-  z-index: 2;
-}
-.garland .bulb-a {
-  animation: winter-bulb 2.1s ease-in-out infinite;
-}
-.garland .bulb-b {
-  animation: winter-bulb 2.7s ease-in-out infinite 0.7s;
-}
-.garland .bulb-c {
-  animation: winter-bulb 3.2s ease-in-out infinite 1.4s;
-}
-.greeting {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  max-width: 100%;
-  padding: 8px 18px;
-  margin-bottom: 18px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fffdf7, #fff4dc);
-  border: 1.5px solid #e0be78;
-  color: var(--green);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.3;
-  box-shadow:
-    0 3px 14px #c79a3b22,
-    inset 0 1px 0 #ffffff;
-}
-.greeting svg {
-  flex-shrink: 0;
+[data-season="winter"] .hero:after {
+  z-index: 0;
 }
 [data-season="winter"] .split {
   position: relative;
   z-index: 1;
+  /* The village scales with the window, so wide screens need more room below. */
+  padding-bottom: max(96px, 20vw - 204px);
 }
+[data-season="winter"] .pitch {
+  padding-bottom: 96px;
+}
+.greeting {
+  margin-bottom: 16px;
+  color: var(--glow);
+  font-size: clamp(18px, 1.7vw, 23px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+[data-season="winter"] .pitch h1 {
+  color: var(--snow);
+}
+[data-season="winter"] .hero .button {
+  background: var(--sun);
+  color: #17352f;
+}
+[data-season="winter"] .hero .button:hover {
+  background: #ffe295;
+}
+[data-season="winter"] .hero .secondary {
+  color: var(--snow);
+  border-color: #f4fafaa8;
+  background: #0e273166;
+}
+[data-season="winter"] .hero .secondary:hover {
+  background: #0e2731b0;
+}
+/* The portrait reads as a warm, lit window. */
+[data-season="winter"] .portrait:before {
+  inset: -7% -11%;
+  border-radius: 50%;
+  transform: none;
+  background: radial-gradient(closest-side, #ffbe5c 58%, #ffb34a70 76%, #ffb34a00);
+  opacity: 0.62;
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: #fff0c2;
+}
+.lights .set-b {
+  fill: #ffc24d;
+}
+.lights .set-c {
+  fill: #ff7d5c;
+}
+.lights .halo {
+  fill: #ffb84d;
+  opacity: 0.34;
+}
+.sky,
 .snow {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
 }
+/* Thin the flakes out behind the headline: they look like stray dots on ө, ү, ä, ö. */
+.sky,
+.snow {
+  mask-image: radial-gradient(
+    ellipse 34% 36% at 29% 40%,
+    transparent 72%,
+    black
+  );
+}
+.sky {
+  fill: #fff6dc;
+}
+.sky circle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+.sky .star-1 {
+  animation-delay: -1.1s;
+  animation-duration: 5s;
+}
+.sky .star-2 {
+  animation-delay: -2.3s;
+}
+.sky .star-3 {
+  animation-delay: -3.2s;
+  animation-duration: 5.6s;
+}
+.bright svg {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  fill: #fff3c9;
+  pointer-events: none;
+  animation: sparkle 4.2s ease-in-out infinite;
+}
+/* Same box as the hills-winter background, so the overlay lines up at any width. */
+.village {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  width: max(100%, 1440px);
+  pointer-events: none;
+}
+.village.small {
+  display: none;
+  width: max(100%, 440px);
+}
+.village .window {
+  animation: flicker 3.8s ease-in-out infinite;
+}
+.village .bulb {
+  animation: blink 2.4s ease-in-out infinite;
+}
+.village .puff {
+  opacity: 0;
+  animation: smoke 9s linear infinite;
+}
+/* Each flake sits at the foot of a full-height column, so it always falls the whole hero. */
 .snow span {
   position: absolute;
-  top: -18px;
-  width: 8px;
-  height: 8px;
+  top: 0;
+  height: 100%;
+  width: var(--size);
+  animation: snowfall linear infinite;
+}
+.snow span:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 42%, #b9d7d4b8 75%, #ffffff00 100%);
-  box-shadow: 0 0 6px #ffffffcc;
-  animation: winter-snow 12s linear infinite;
+  background: white;
 }
-.snow span:nth-child(odd) {
-  box-shadow:
-    0 0 5px #ffffff,
-    0 0 9px #9ec3c066;
+.lights g {
+  animation: blink 2.7s ease-in-out infinite;
 }
-.snow span:nth-child(1) { left: 3%; width: 7px; height: 7px; animation-duration: 11s; animation-delay: -2s; --drift: 18px; --o: 0.9; }
-.snow span:nth-child(2) { left: 8%; width: 11px; height: 11px; animation-duration: 14s; animation-delay: -8s; --drift: -20px; --o: 0.78; }
-.snow span:nth-child(3) { left: 14%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -4s; --drift: 14px; --o: 0.92; }
-.snow span:nth-child(4) { left: 19%; width: 9px; height: 9px; animation-duration: 15s; animation-delay: -11s; --drift: -16px; --o: 0.74; }
-.snow span:nth-child(5) { left: 25%; width: 7px; height: 7px; animation-duration: 12s; animation-delay: -6s; --drift: 22px; --o: 0.88; }
-.snow span:nth-child(6) { left: 31%; width: 10px; height: 10px; animation-duration: 13.5s; animation-delay: -1s; --drift: -18px; --o: 0.82; }
-.snow span:nth-child(7) { left: 36%; width: 6px; height: 6px; animation-duration: 9.5s; animation-delay: -7s; --drift: 18px; --o: 0.9; }
-.snow span:nth-child(8) { left: 42%; width: 11px; height: 11px; animation-duration: 16s; animation-delay: -12s; --drift: -22px; --o: 0.76; }
-.snow span:nth-child(9) { left: 48%; width: 7px; height: 7px; animation-duration: 11.5s; animation-delay: -3s; --drift: 15px; --o: 0.86; }
-.snow span:nth-child(10) { left: 53%; width: 9px; height: 9px; animation-duration: 14.5s; animation-delay: -9s; --drift: -16px; --o: 0.8; }
-.snow span:nth-child(11) { left: 58%; width: 6px; height: 6px; animation-duration: 10.5s; animation-delay: -5s; --drift: 18px; --o: 0.92; }
-.snow span:nth-child(12) { left: 64%; width: 10px; height: 10px; animation-duration: 13s; animation-delay: -10s; --drift: -20px; --o: 0.8; }
-.snow span:nth-child(13) { left: 69%; width: 7px; height: 7px; animation-duration: 12.5s; animation-delay: -1.5s; --drift: 14px; --o: 0.86; }
-.snow span:nth-child(14) { left: 74%; width: 9px; height: 9px; animation-duration: 15.5s; animation-delay: -13s; --drift: -15px; --o: 0.76; }
-.snow span:nth-child(15) { left: 79%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -3.5s; --drift: 16px; --o: 0.9; }
-.snow span:nth-child(16) { left: 84%; width: 11px; height: 11px; animation-duration: 16.5s; animation-delay: -8.5s; --drift: -20px; --o: 0.78; }
-.snow span:nth-child(17) { left: 89%; width: 7px; height: 7px; animation-duration: 11.5s; animation-delay: -4.5s; --drift: 14px; --o: 0.88; }
-.snow span:nth-child(18) { left: 94%; width: 9px; height: 9px; animation-duration: 14s; animation-delay: -11.5s; --drift: -18px; --o: 0.82; }
-.snow span:nth-child(19) { left: 11%; width: 8px; height: 8px; animation-duration: 13s; animation-delay: -5.5s; --drift: 20px; --o: 0.82; }
-.snow span:nth-child(20) { left: 28%; width: 6px; height: 6px; animation-duration: 10.8s; animation-delay: -9.5s; --drift: -14px; --o: 0.9; }
-.snow span:nth-child(21) { left: 45%; width: 8px; height: 8px; animation-duration: 12.8s; animation-delay: -6.5s; --drift: 16px; --o: 0.84; }
-.snow span:nth-child(22) { left: 61%; width: 7px; height: 7px; animation-duration: 11.2s; animation-delay: -2.8s; --drift: -16px; --o: 0.88; }
-.snow span:nth-child(23) { left: 77%; width: 8px; height: 8px; animation-duration: 13.8s; animation-delay: -7.5s; --drift: 18px; --o: 0.84; }
-.snow span:nth-child(24) { left: 97%; width: 6px; height: 6px; animation-duration: 10.2s; animation-delay: -0.8s; --drift: -12px; --o: 0.88; }
-@keyframes winter-snow {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
+.lights .set-b {
+  animation-delay: -0.9s;
+}
+.lights .set-c {
+  animation-delay: -1.8s;
+}
+/* The portrait's pause button (WCAG 2.2.2) stills the whole scene. */
+.hero:has(.couple.paused)
+  :is(.snow span, .lights g, .sky circle, .bright svg, .village *) {
+  animation-play-state: paused;
+}
+@keyframes snowfall {
+  from {
+    transform: translate(0, -100%);
   }
-  10% {
-    opacity: var(--o, 0.85);
-  }
-  88% {
-    opacity: var(--o, 0.8);
-  }
-  100% {
-    transform: translate3d(var(--drift, 16px), 700px, 0);
-    opacity: 0;
+  to {
+    transform: translate(var(--drift), 0);
   }
 }
-@keyframes winter-twinkle {
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes sparkle {
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
   50% {
-    opacity: 0.62;
-    transform: scale(0.93);
+    opacity: 0.25;
+    transform: scale(0.55) rotate(20deg);
   }
 }
-@keyframes winter-bulb {
-  0%,
-  100% {
-    opacity: 1;
+@keyframes flicker {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Slow curl: each puff sways as it rises, widens and thins out. */
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 2px) scale(0.45);
+  }
+  8% {
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate(7px, -24px) scale(0.95);
   }
   50% {
-    opacity: 0.32;
+    opacity: 0.65;
+    transform: translate(-3px, -50px) scale(1.5);
   }
+  75% {
+    transform: translate(11px, -78px) scale(2.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -108px) scale(2.8);
+  }
+}
+[data-season="winter"] footer {
+  border-top: 0;
+  background: var(--night);
+  color: #d5e4e5;
+}
+[data-season="winter"] footer :is(a, svg) {
+  color: var(--snow);
+}
+.holiday-note {
+  margin-bottom: 22px;
+  color: var(--glow);
+}
+footer p.holiday-note {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.night nav,
+.night nav a {
+  color: var(--snow);
+  background: var(--night);
 }
 @media (max-width: 760px) {
   [data-season="winter"] .hero {
-    background-size: 160% 56%, auto;
-    padding-top: 22px;
+    background:
+      url("/hills-winter-small.svg") center bottom / max(100%, 440px) auto
+        no-repeat,
+      linear-gradient(var(--night), #1c4a57 48%, #55858f 82%);
   }
-  .greeting {
-    font-size: 13.5px;
-    padding: 7px 14px;
-    margin: 0 auto 16px;
-    border-radius: 20px;
-    text-align: center;
+  [data-season="winter"] .split {
+    padding-bottom: 170px;
+  }
+  [data-season="winter"] .pitch {
+    padding-bottom: 0;
+  }
+  /* These would land on the centred greeting and headline. */
+  .bright svg:nth-child(n + 3):nth-child(-n + 6) {
+    display: none;
+  }
+  .village.wide {
+    display: none;
+  }
+  .village.small {
+    display: block;
+  }
+  .sky,
+  .snow {
+    mask-image: linear-gradient(transparent 30%, black 42%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .snow {
-    display: none;
-  }
-  [data-season="winter"] .rays,
-  .garland .bulb-a,
-  .garland .bulb-b,
-  .garland .bulb-c {
-    animation: none !important;
-    opacity: 0.92;
+  .snow span,
+  .lights g,
+  .sky circle,
+  .bright svg,
+  .village * {
+    animation-play-state: paused;
   }
 }

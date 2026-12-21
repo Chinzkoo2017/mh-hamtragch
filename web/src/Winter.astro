@@ -1,0 +1,152 @@
+---
+// Everything that moves in the winter hero: stars, chimney smoke, tree lights, windows, snow.
+// Positions are fixed at build time. The still landscape is public/hills-winter*.svg, and the
+// village overlays below use the same viewBox, so keep the coordinates in step with those files.
+const spread = (i: number, step: number) => ((i * step) % 1) * 100;
+const stars = Array.from({ length: 52 }, (_, i) => ({
+  x: spread(i + 1, 0.6180339887),
+  y: spread(i + 1, 0.7548776662) * 0.56,
+  r: [0.8, 1.1, 1.6][i % 3],
+  set: i % 4,
+}));
+// Larger stars, kept clear of the headline: [x %, y %, size px, delay s]
+const bright = [
+  [3, 13, 20, 0],
+  [6.5, 37, 13, 1.6],
+  [21, 3.5, 14, 2.7],
+  [36, 5.5, 18, 0.8],
+  [48.5, 8, 13, 3.4],
+  [89, 6, 15, 2.1],
+  [94.5, 20, 24, 1.1],
+  [97, 41, 14, 3],
+];
+const flakes = Array.from({ length: 56 }, (_, i) => {
+  const near = i % 4 === 0;
+  const time = near ? 11 + (i % 5) : 18 + (i % 7) * 1.5;
+  return {
+    left: spread(i + 1, 0.6180339887),
+    size: near ? 5 + (i % 3) : 2 + (i % 3) * 0.7,
+    time,
+    delay: -time * (spread(i + 1, 0.7548776662) / 100),
+    drift: ((i % 5) - 2) * 14,
+    fade: near ? 0.95 : 0.7,
+  };
+});
+// Chimney tops, Christmas trees and lit windows as [x, y, scale]
+const villages = [
+  {
+    name: "wide",
+    box: "0 0 1600 460",
+    chimneys: [
+      [167, 269, 1],
+      [328, 268.4, 0.62],
+    ],
+    tree: [745, 384, 1.12],
+    windows: [
+      [168, 363, 1],
+      [329, 321, 0.4],
+      [640, 330, 1],
+      [1395, 305, 0.9],
+      [1540, 340, 1.25],
+      [1452, 250, 0.6],
+    ],
+  },
+  {
+    name: "small",
+    box: "0 0 440 330",
+    chimneys: [[95.8, 157.5, 0.78]],
+    tree: [262, 240, 0.78],
+    windows: [
+      [97, 225, 0.75],
+      [386, 200, 0.95],
+      [330, 154, 0.4],
+    ],
+  },
+];
+const bulbs = [
+  [-8, -86], [7, -78], [-14, -62], [1, -56], [15, -50], [-21, -30],
+  [-7, -27], [8, -24], [22, -18], [-25, -12], [-2, -10], [12, -8],
+];
+const colours = ["#ffd666", "#ff7d5c", "#fff1c0", "#ffc24d"];
+---
+
+<svg class="sky" aria-hidden="true">
+  {
+    stars.map((s) => (
+      <circle
+        class={"star-" + s.set}
+        cx={s.x.toFixed(1) + "%"}
+        cy={s.y.toFixed(1) + "%"}
+        r={s.r}
+      />
+    ))
+  }
+</svg>
+<div class="bright" aria-hidden="true">
+  {
+    bright.map(([x, y, size, delay]) => (
+      <svg
+        viewBox="-12 -12 24 24"
+        style={`left:${x}%;top:${y}%;width:${size}px;animation-delay:-${delay}s`}
+      >
+        <path d="M0-12Q1.2-1.2 12 0Q1.2 1.2 0 12Q-1.2 1.2-12 0Q-1.2-1.2 0-12Z" />
+      </svg>
+    ))
+  }
+</div>
+{
+  villages.map((v) => (
+    <svg class={"village " + v.name} viewBox={v.box} aria-hidden="true">
+      <defs>
+        <radialGradient id={"smoke-" + v.name}>
+          <stop stop-color="#eef6f6" stop-opacity="0.42" />
+          <stop offset="0.5" stop-color="#e3eff0" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#dbe9ea" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id={"warm-" + v.name}>
+          <stop stop-color="#ffd27a" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#ffb84d" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      {v.windows.map(([x, y, s], i) => (
+        <circle
+          class="window"
+          cx={x}
+          cy={y}
+          r={34 * s}
+          fill={`url(#warm-${v.name})`}
+          style={`animation-delay:-${i * 1.3}s`}
+        />
+      ))}
+      <g transform={`translate(${v.tree[0]} ${v.tree[1]}) scale(${v.tree[2]})`}>
+        {bulbs.map(([x, y], i) => (
+          <g class="bulb" style={`animation-delay:-${((i * 0.7) % 2.4).toFixed(1)}s`}>
+            <circle cx={x} cy={y} r="6.5" fill={colours[i % 4]} opacity="0.35" />
+            <circle cx={x} cy={y} r="2.7" fill={colours[i % 4]} />
+          </g>
+        ))}
+      </g>
+      {v.chimneys.map(([x, y, s]) => (
+        <g transform={`translate(${x} ${y}) scale(${s})`}>
+          {Array.from({ length: 24 }, (_, i) => (
+            <circle
+              class="puff"
+              r="9"
+              fill={`url(#smoke-${v.name})`}
+              style={`animation-delay:-${(i * 0.375).toFixed(2)}s`}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+  ))
+}
+<div class="snow" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <span
+        style={`left:${f.left.toFixed(1)}%;--size:${f.size.toFixed(1)}px;--drift:${f.drift}px;opacity:${f.fade};animation-duration:${f.time}s;animation-delay:${f.delay.toFixed(1)}s`}
+      />
+    ))
+  }
+</div>

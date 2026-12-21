@@ -79,6 +79,7 @@ for (const box of document.querySelectorAll<HTMLElement>(".scene")) {
   button.hidden = false;
   button.onclick = () => {
     enabled = video.paused;
+    box.classList.toggle("paused", !enabled);
     sync();
   };
   reduced.addEventListener("change", () => {

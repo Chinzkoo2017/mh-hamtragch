@@ -18,7 +18,8 @@ if (q) {
     for (const section of document.querySelectorAll<HTMLElement>(".block")) {
       const before = count;
       for (const a of section.querySelectorAll<HTMLElement>("[data-title]")) {
-        a.hidden = !a.dataset.title!.toLowerCase().includes(value);
+        const hay = (a.dataset.search || a.dataset.title || "").toLowerCase();
+        a.hidden = !hay.includes(value);
         if (!a.hidden) count++;
       }
       section.hidden = count === before;
@@ -121,4 +122,29 @@ if (filters.length) {
       .person || "all",
   );
   filters.forEach((b) => (b.onclick = () => filter(b.dataset.person!)));
+}
+// Click-to-play privacy-enhanced YouTube Shorts embed (no cookies until clicked).
+for (const link of document.querySelectorAll<HTMLAnchorElement>(
+  "a.cover[data-yt]",
+)) {
+  link.onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+      return;
+    const id = link.dataset.yt;
+    if (!id) return;
+    e.preventDefault();
+    const box = document.createElement("div");
+    box.className = "cover player";
+    const frame = document.createElement("iframe");
+    frame.src =
+      "https://www.youtube-nocookie.com/embed/" +
+      encodeURIComponent(id) +
+      "?autoplay=1&rel=0&playsinline=1";
+    frame.title = link.dataset.ytLabel || "YouTube Short";
+    frame.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    frame.allowFullscreen = true;
+    box.append(frame);
+    link.replaceWith(box);
+  };
 }

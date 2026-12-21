@@ -5,22 +5,40 @@ const origin = "https://eruul-amidral.com";
 
 const ig = "https://www.instagram.com/eruul.amidral.khutuch/";
 const fb = "https://www.facebook.com/";
-const external = new Set([ig, fb + "profile.php?id=100063525612074"]);
+const yt = "https://www.youtube.com/";
+const external = new Set([
+  ig,
+  fb + "profile.php?id=100063525612074",
+  yt + "@eruul.amidral.khutuch",
+]);
 const items = JSON.parse(readFileSync("src/social.json", "utf8"));
+let linkCount = 3;
 for (const item of items) {
-  assert.match(item.fb, /^\d+$/);
-  assert.match(item.ig, /^[a-zA-Z0-9_-]+$/);
   assert(["reel", "post"].includes(item.kind));
+  assert(item.fb || item.ig || item.yt, item.id);
   for (const l of ["mn", "de"]) assert(item[l].title && item[l].summary);
-  external.add(
-    fb +
-      (item.kind === "post"
-        ? "photo.php?fbid=" + item.fb
-        : "reel/" + item.fb + "/"),
-  );
-  external.add(ig + (item.kind === "post" ? "p/" : "reel/") + item.ig + "/");
+  if (item.fb) {
+    assert.match(item.fb, /^\d+$/);
+    external.add(
+      fb +
+        (item.kind === "post"
+          ? "photo.php?fbid=" + item.fb
+          : "reel/" + item.fb + "/"),
+    );
+    linkCount++;
+  }
+  if (item.ig) {
+    assert.match(item.ig, /^[a-zA-Z0-9_-]+$/);
+    external.add(ig + (item.kind === "post" ? "p/" : "reel/") + item.ig + "/");
+    linkCount++;
+  }
+  if (item.yt) {
+    assert.match(item.yt, /^[a-zA-Z0-9_-]{11}$/);
+    external.add(yt + "shorts/" + item.yt);
+    linkCount++;
+  }
 }
-assert.equal(external.size, items.length * 2 + 2);
+assert.equal(external.size, linkCount);
 
 const files = readdirSync("dist", { recursive: true }).map((f) =>
   f.replaceAll("\\", "/"),
@@ -31,6 +49,7 @@ const blocked =
 const allowed = [
   "leaf.svg",
   "hills.svg",
+  "hills-winter.svg",
   "grandma.webp",
   "grandpa.webp",
   "soup.webp",
@@ -39,9 +58,17 @@ const allowed = [
   ...["couple", "evening", "kitchen"].flatMap((n) =>
     ["mp4", "webp"].map((ext) => "family/" + n + "." + ext),
   ),
-  ...["home", "knees", "desk", "soup", "ice", "milk", "stretch", "snow"].map(
-    (n) => "family/" + n + ".webp",
-  ),
+  ...[
+    "salad",
+    "home",
+    "knees",
+    "desk",
+    "soup",
+    "ice",
+    "milk",
+    "stretch",
+    "snow",
+  ].map((n) => "family/" + n + ".webp"),
 ];
 for (const file of allowed) assert(files.includes(file), file);
 const pages = new Map();

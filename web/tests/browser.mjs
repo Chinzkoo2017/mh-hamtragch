@@ -87,11 +87,11 @@ try {
       }
 
       await open("reels");
-      assert.equal(await page.locator(".tile:visible").count(), 8);
+      assert.equal(await page.locator(".tile:visible").count(), 9);
       await page.click('[data-person="grandma"]');
-      assert.equal(await page.locator(".tile:visible").count(), 1);
+      assert.equal(await page.locator(".tile:visible").count(), 2);
       await swap();
-      assert.equal(await page.locator(".tile:visible").count(), 1);
+      assert.equal(await page.locator(".tile:visible").count(), 2);
       await page.click('[data-person="all"]');
 
       await open("about");
@@ -105,7 +105,12 @@ try {
       await q.fill("AsHiTaBa");
       assert.equal(await page.locator(".card:visible").count(), 2);
       await q.fill(lang === "mn" ? "МӨСТЭЙ" : "glatten");
-      assert.equal(await page.locator(".tile:visible").count(), 1);
+      assert.equal(
+        await page.locator(".tile:visible").count(),
+        lang === "mn" ? 2 : 1,
+      );
+      await q.fill(lang === "mn" ? "төмс" : "kartoffeln");
+      assert.equal(await page.locator(".card:visible").count(), 1);
       await q.fill(lang === "mn" ? "ЯВГАН АЯЛАЛ" : "Familienwanderung");
       assert.equal(await page.locator(".card:visible").count(), 1);
       await q.fill("xyz000");

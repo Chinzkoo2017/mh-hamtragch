@@ -1,7 +1,19 @@
 ---
 import { ui, url, type Lang } from "./site";
-import social from "./social.json";
+import rawSocial from "./social.json";
 import Icon from "./Icon.astro";
+type SocialItem = {
+  id: string;
+  date: string;
+  kind: "reel" | "post";
+  fb?: string;
+  ig?: string;
+  yt?: string;
+  people: string[];
+  mn: { title: string; summary: string };
+  de: { title: string; summary: string };
+};
+const social = rawSocial as SocialItem[];
 interface Props {
   lang: Lang;
   mode: "home" | "archive" | "search" | "articles";
@@ -9,6 +21,12 @@ interface Props {
 const { lang, mode } = Astro.props;
 const t = ui[lang];
 const archive = mode === "archive";
+const personLabel = {
+  wife: t.wife,
+  husband: t.husband,
+  grandma: t.grandmaName,
+  grandpa: t.grandpaName,
+} as const;
 const kinds =
   mode === "articles" ? (["post"] as const) : (["reel", "post"] as const);
 ---
@@ -53,26 +71,72 @@ const kinds =
         <div class="tiles">
           {list.map((s) => {
             const text = s[lang];
-            const fb =
-              "https://www.facebook.com/" +
-              (reel ? "reel/" + s.fb + "/" : "photo.php?fbid=" + s.fb);
-            const ig =
-              "https://www.instagram.com/eruul.amidral.khutuch/" +
-              (reel ? "reel" : "p") +
-              "/" +
-              s.ig +
-              "/";
+            const yt = s.yt ? "https://www.youtube.com/shorts/" + s.yt : "";
+            const fb = s.fb
+              ? "https://www.facebook.com/" +
+                (reel ? "reel/" + s.fb + "/" : "photo.php?fbid=" + s.fb)
+              : "";
+            const ig = s.ig
+              ? "https://www.instagram.com/eruul.amidral.khutuch/" +
+                (reel ? "reel" : "p") +
+                "/" +
+                s.ig +
+                "/"
+              : "";
+            const platforms = [
+              yt && {
+                key: "yt",
+                icon: "youtube" as const,
+                label: "YouTube",
+                href: yt,
+              },
+              fb && {
+                key: "fb",
+                icon: "facebook" as const,
+                label: "Facebook",
+                href: fb,
+              },
+              ig && {
+                key: "ig",
+                icon: "instagram" as const,
+                label: "Instagram",
+                href: ig,
+              },
+            ].filter(Boolean) as {
+              key: string;
+              icon: "youtube" | "facebook" | "instagram";
+              label: string;
+              href: string;
+            }[];
+            const primary = platforms[0];
             return (
               <article
                 id={s.id}
                 class="tile"
                 data-people={s.people.join(" ")}
                 data-title={text.title}
+                data-search={
+                  mode === "search"
+                    ? [
+                        text.title,
+                        text.summary,
+                        ...s.people.map(
+                          (p) => personLabel[p as keyof typeof personLabel] || p,
+                        ),
+                      ].join(" ")
+                    : undefined
+                }
               >
                 <a
                   class="cover"
-                  href={fb}
-                  aria-label={text.title + " · Facebook"}
+                  href={primary.href}
+                  data-yt={reel && s.yt ? s.yt : undefined}
+                  data-yt-label={reel && s.yt ? text.title : undefined}
+                  aria-label={
+                    reel && s.yt
+                      ? text.title + " · " + t.playShort
+                      : text.title + " · " + primary.label
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -97,17 +161,16 @@ const kinds =
                   <h3>{text.title}</h3>
                   <p>{text.summary}</p>
                   <div class="platforms">
-                    {[fb, ig].map((href, i) => (
+                    {platforms.map((p) => (
                       <a
-                        href={href}
+                        class={"plat-" + p.key}
+                        href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={
-                          text.title + " · " + (i ? "Instagram" : "Facebook")
-                        }
+                        aria-label={text.title + " · " + p.label}
                       >
-                        <Icon name={i ? "instagram" : "facebook"} />
-                        {i ? "Instagram" : "Facebook"}
+                        <Icon name={p.icon} />
+                        {p.label}
                       </a>
                     ))}
                   </div>

@@ -1,5 +1,22 @@
 [
   {
+    "id": "salad",
+    "date": "2026-12-21",
+    "kind": "reel",
+    "yt": "5nA1DsqAyPo",
+    "people": [
+      "grandma"
+    ],
+    "mn": {
+      "title": "Нийслэл салатны 3 орцоо ингэж соль",
+      "summary": "Эмээгийн баярын ширээний зөвлөмж: майонез, хиам, чихэртэй ундааг хэрхэн хөнгөн орцоор орлуулах вэ?"
+    },
+    "de": {
+      "title": "Festtagssalat mit 3 einfachen Ideen",
+      "summary": "Omas Tipps für den Feiertagstisch: Naturjoghurt statt halb Mayo, gekochtes Fleisch und Wasser mit Zitrone."
+    }
+  },
+  {
     "id": "home",
     "date": "2026-12-18",
     "kind": "reel",

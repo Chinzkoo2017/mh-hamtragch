@@ -1,8 +1,10 @@
 import products from "./products.json";
 import type { MarkdownInstance } from "astro";
 
+export const season: "default" | "winter" = "winter";
 export const ui = {
   mn: {
+    festive: "Шинэ жилийн мэнд · Өвлийн дулаан өдрүүд",
     reels: "Рийлс",
     recent: "Сүүлийн рийлүүд",
     posts: "Зурагт постууд",
@@ -28,8 +30,9 @@ export const ui = {
     run: "Гүйлт",
     hike: "Явган аялал",
     signoff:
-      "манай гэр бүл хийх дуртай зүйлийнхээ талаар хуваалцана",
-    note: "Пост, рийлүүдийг Facebook эсвэл Instagram дээр монгол хэлээр үзээрэй.",
+      "Манай гэр бүл гал тогоондоо туршсан жор, аялал болон хийх дуртай зүйлсийнхээ тухай монгол, герман хэлээр хуваалцдаг.",
+    note: "Пост, рийлүүдийг YouTube, Facebook эсвэл Instagram дээр монгол хэлээр үзээрэй.",
+    playShort: "YouTube дээр энд шууд тоглуулах",
     home: "Нүүр",
     recipes: "Жор",
     articles: "Нийтлэл",
@@ -55,7 +58,7 @@ export const ui = {
     menu: "Цэс",
     skip: "Агуулга руу очих",
     clear: "Цэвэрлэх",
-    placeholder: "Нэрээр хайх",
+    placeholder: "Нэр, орц, сэдвээр хайх",
     empty: "Илэрц олдсонгүй. Өөр үгээр хайгаарай.",
     results: "Илэрц",
     missing: "Хуудас олдсонгүй",
@@ -69,6 +72,7 @@ export const ui = {
     back: "Буцах",
   },
   de: {
+    festive: "Frohe Weihnachtszeit · Gemütliche Wintertage",
     reels: "Reels",
     recent: "Neue Reels",
     posts: "Fotobeiträge",
@@ -95,7 +99,8 @@ export const ui = {
     hike: "Wandern",
     signoff:
       "Wir teilen unsere Familienrezepte und erzählen auf Mongolisch und Deutsch von unseren Wanderungen und Hobbys.",
-    note: "Auf Facebook und Instagram findest du die Beiträge und Reels auf Mongolisch.",
+    note: "Auf YouTube, Facebook und Instagram findest du die Beiträge und Reels auf Mongolisch.",
+    playShort: "YouTube-Short hier abspielen",
     home: "Startseite",
     recipes: "Rezepte",
     articles: "Beiträge",
@@ -121,7 +126,7 @@ export const ui = {
     menu: "Menü",
     skip: "Zum Inhalt",
     clear: "Löschen",
-    placeholder: "Nach Namen suchen",
+    placeholder: "Nach Titel, Zutaten oder Thema suchen",
     empty: "Keine Treffer. Versuch es mit einem anderen Begriff.",
     results: "Treffer",
     missing: "Seite nicht gefunden",
@@ -173,6 +178,11 @@ export function entries(lang: Lang) {
         (group === "recipes" && (!time || !portions))
       )
         throw Error(path);
+      const plain = mod
+        .rawContent()
+        .replace(/[#*_`>\-\r\n]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
       return {
         id: group + "/" + slug,
         title,
@@ -183,6 +193,9 @@ export function entries(lang: Lang) {
         Content: mod.Content,
         photo: time ? "/" + slug + ".webp" : "",
         product: null,
+        search: [title, topic ? ui[lang][topic] : "", plain]
+          .filter(Boolean)
+          .join(" "),
       };
     })
     .sort((a, b) => (b.time || 0) - (a.time || 0));
@@ -201,6 +214,7 @@ export function entries(lang: Lang) {
         Content: null,
         time: 0,
         portions: 0,
+        search: product.name + product[lang].suffix + " " + product[lang].pack,
       };
     }),
   ];

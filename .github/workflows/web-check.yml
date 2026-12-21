@@ -72,7 +72,8 @@ jobs:
           printf '%s\n' 'preview.eruul-amidral.com' > dist/CNAME
           touch dist/.nojekyll
           printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
-          rsync -a --delete --exclude='.git' dist/ published/
+          rsync -a --checksum --delete --exclude='.git' dist/ published/
+          cmp dist/revision.txt published/revision.txt
           cd published
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -9,13 +9,14 @@
     "browser": "node tests/browser.mjs"
   },
   "dependencies": {
-    "astro": "^5.16.0",
-    "@fontsource-variable/manrope": "^5.2.0"
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^5.16.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.5",
-    "typescript": "^5.9.3",
+    "cheerio": "^1.1.2",
     "playwright": "^1.56.0",
-    "cheerio": "^1.1.2"
+    "typescript": "^5.9.3"
   }
 }

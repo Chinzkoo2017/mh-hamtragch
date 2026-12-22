@@ -1,4 +1,5 @@
 import products from "./products.json";
+import rawSocial from "./social.json";
 import type { MarkdownInstance } from "astro";
 
 export const season: "default" | "winter" = "winter";
@@ -70,6 +71,20 @@ export const ui = {
     checked: "Шалгасан огноо",
     warning:
       "Савлагааны загвар өөрчлөгдөж болно. Найрлага, хэрэглэх заавар, анхааруулгыг өөрийн савлагааны шошгоос уншаарай.",
+    more: "Бусад",
+    habits: "Өдөр тутмын дадал",
+    recipesLead: "Цөөн орцтой, гэртээ амархан хийх жорууд.",
+    keepOn: "Дэлгэц унтраахгүй",
+    print: "Хэвлэх",
+    copy: "Холбоос хуулах",
+    copied: "Холбоос хууллаа",
+    copyFail: "Хуулж чадсангүй. Хаягийн мөрөөс хуулна уу.",
+    tick: "Бэлдсэн орц, дууссан алхам дээрээ дарж тэмдэглээрэй.",
+    moreRecipes: "Өөр жор",
+    readNext: "Дараа нь унших",
+    related: "Энэ жортой холбоотой рийл",
+    lost: "Энэ хаягт хуудас алга. Доорхоос сонгож үргэлжлүүлээрэй.",
+    personReels: "Рийлүүдийг үзэх",
     directory: "Marine Health бүтээгдэхүүний лавлах",
     back: "Буцах",
   },
@@ -140,6 +155,20 @@ export const ui = {
     checked: "Geprüft am",
     warning:
       "Die Verpackung kann sich ändern. Lies die Inhaltsstoffe, Hinweise zur Anwendung und Warnhinweise auf deiner Packung.",
+    more: "Mehr",
+    habits: "Kleine Gewohnheiten",
+    recipesLead: "Wenige Zutaten, leicht zu Hause nachzukochen.",
+    keepOn: "Bildschirm anlassen",
+    print: "Drucken",
+    copy: "Link kopieren",
+    copied: "Link kopiert",
+    copyFail: "Kopieren nicht möglich. Kopiere die Adresse aus der Adresszeile.",
+    tick: "Tippe Zutaten und Schritte an, sobald sie erledigt sind.",
+    moreRecipes: "Weitere Rezepte",
+    readNext: "Weiterlesen",
+    related: "Passendes Reel zum Rezept",
+    lost: "Unter dieser Adresse gibt es keine Seite. Wähle unten, wie es weitergeht.",
+    personReels: "Reels ansehen",
     directory: "Marine Health im Überblick",
     back: "Zurück",
   },
@@ -148,15 +177,58 @@ export type Lang = keyof typeof ui;
 export const languages: Lang[] = ["mn", "de"];
 export const brand = "Эрүүл амьдралын хөтөч";
 export const nav = [
-  "articles",
   "recipes",
   "reels",
-  "products",
+  "articles",
   "about",
+  "products",
   "search",
 ] as const;
 export const url = (lang: Lang, id: string) =>
   id ? "/" + lang + "/" + id + "/" : lang === "mn" ? "/" : "/de/";
+export type SocialItem = {
+  id: string;
+  date: string;
+  kind: "reel" | "post";
+  fb?: string;
+  ig?: string;
+  yt?: string;
+  /** Slug of the recipe this reel belongs to. */
+  recipe?: string;
+  people: string[];
+  mn: { title: string; summary: string };
+  de: { title: string; summary: string };
+};
+export const social = rawSocial as SocialItem[];
+export function platforms(item: SocialItem) {
+  const reel = item.kind === "reel";
+  return [
+    item.yt && {
+      key: "yt",
+      icon: "youtube" as const,
+      label: "YouTube",
+      href: "https://www.youtube.com/shorts/" + item.yt,
+    },
+    item.fb && {
+      key: "fb",
+      icon: "facebook" as const,
+      label: "Facebook",
+      href:
+        "https://www.facebook.com/" +
+        (reel ? "reel/" + item.fb + "/" : "photo.php?fbid=" + item.fb),
+    },
+    item.ig && {
+      key: "ig",
+      icon: "instagram" as const,
+      label: "Instagram",
+      href:
+        "https://www.instagram.com/eruul.amidral.khutuch/" +
+        (reel ? "reel/" : "p/") +
+        item.ig +
+        "/",
+    },
+  ].filter((p) => !!p);
+}
 export const topics = ["run", "hike"] as const;
 type Meta = {
   topic?: (typeof topics)[number];

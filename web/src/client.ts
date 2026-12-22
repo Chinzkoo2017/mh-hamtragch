@@ -9,9 +9,82 @@ document.addEventListener("keydown", (e) => {
     toggle.focus();
   }
 });
+// A tap anywhere outside the header closes the menu sheet.
+document.addEventListener("click", (e) => {
+  const bar = document.querySelector("header");
+  if (!bar?.contains(e.target as Node)) menu(false);
+});
+
+// Recipe tools. Every control stays hidden unless this browser can do it.
+const recipe = document.querySelector<HTMLElement>("article.recipes");
+if (recipe) {
+  for (const li of recipe.querySelectorAll<HTMLLIElement>(".prose li")) {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    const text = document.createElement("span");
+    box.type = "checkbox";
+    text.append(...li.childNodes);
+    label.append(box, text);
+    li.append(label);
+  }
+  recipe.classList.add("ticking");
+  recipe.querySelector<HTMLElement>(".tick")!.hidden = false;
+
+  const print = recipe.querySelector<HTMLButtonElement>("[data-print]")!;
+  print.hidden = false;
+  print.onclick = () => window.print();
+
+  const copy = recipe.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const label = copy.querySelector("span")!;
+  const original = label.textContent;
+  copy.setAttribute("aria-live", "polite");
+  copy.hidden = false;
+  let timer = 0;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      label.textContent = copy.dataset.copy!;
+    } catch {
+      label.textContent = copy.dataset.fail!;
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (label.textContent = original), 4000);
+  };
+
+  const wake = recipe.querySelector<HTMLButtonElement>("[data-wake]")!;
+  if ("wakeLock" in navigator) {
+    let lock: WakeLockSentinel | null = null;
+    let wanted = false;
+    const show = () => wake.setAttribute("aria-pressed", String(!!lock));
+    const acquire = async () => {
+      try {
+        lock = await navigator.wakeLock.request("screen");
+        lock.onrelease = () => {
+          lock = null;
+          show();
+        };
+      } catch {
+        wanted = false;
+      }
+      show();
+    };
+    wake.hidden = false;
+    wake.onclick = () => {
+      wanted = !lock;
+      if (wanted) acquire();
+      else lock?.release();
+    };
+    // The browser drops the lock when the tab is hidden.
+    document.addEventListener("visibilitychange", () => {
+      if (wanted && !document.hidden && !lock) acquire();
+    });
+  }
+}
+
 const q = document.querySelector<HTMLInputElement>("#q");
 if (q) {
   const status = document.querySelector<HTMLElement>("[role=status]")!;
+  const clear = q.form!.querySelector<HTMLButtonElement>("[type=reset]")!;
   const update = () => {
     const value = q.value.trim().toLowerCase();
     let count = 0;
@@ -24,9 +97,12 @@ if (q) {
       }
       section.hidden = count === before;
     }
-    status.textContent = count
-      ? status.dataset.count + " · " + count
-      : status.dataset.none!;
+    status.textContent = !count
+      ? status.dataset.none!
+      : value
+        ? status.dataset.count + " · " + count
+        : "";
+    clear.disabled = !q.value;
     const query = q.value ? "?" + new URLSearchParams({ q: q.value }) : "";
     history.replaceState(null, "", location.pathname + query);
     document

@@ -60,7 +60,7 @@ try {
         if (width === 390) {
           await page.click(".toggle");
           await page.keyboard.press("Escape");
-          assert(!(await page.locator("nav").isVisible()));
+          assert(!(await page.locator('nav a[href$="/about/"]').isVisible()));
           await page.click(".toggle");
         }
         await page.click('nav a[href="/' + lang + "/" + key + '/"]');

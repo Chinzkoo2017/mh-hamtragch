@@ -120,7 +120,13 @@ for (const file of files) {
     }
     const u = new URL(href, origin + path);
     assert.equal(u.origin, origin);
-    assert(!u.search);
+    // The only query link: the reels archive filtered to one family member.
+    assert(
+      !u.search ||
+        (/^\/(mn|de)\/reels\/$/.test(u.pathname) &&
+          /^\?person=(wife|husband|grandma|grandpa)$/.test(u.search)),
+      href,
+    );
     if (u.hash) assert($(u.hash).length);
     assert(
       existsSync(

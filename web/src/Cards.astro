@@ -1,0 +1,49 @@
+---
+// One list item per page: recipes with a photo, everything else as a ruled row.
+import { ui, url, entries, type Lang } from "./site";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+  items: ReturnType<typeof entries>;
+  search?: boolean;
+}
+const { lang, items, search } = Astro.props;
+const t = ui[lang];
+---
+
+<div class="grid">
+  {items.map((e) => (
+    <a
+      class:list={["card", { photo: e.photo }]}
+      data-title={e.title}
+      data-search={search ? e.search : undefined}
+      href={url(lang, e.id)}
+    >
+      {e.photo && (
+        <img loading="lazy" width="718" height="720" src={e.photo} alt="" />
+      )}
+      <div>
+        {e.topic && (
+          <span class="topic">
+            <Icon name={e.topic} />
+            {t[e.topic]}
+          </span>
+        )}
+        <strong>{e.title}</strong>
+        {!!e.time && (
+          <small>
+            <span>
+              <Icon name="time" />
+              {e.time} {t.minute}
+            </span>
+            <span>
+              {e.portions} {t.portions}
+            </span>
+          </small>
+        )}
+        {e.product && <small>{e.product[lang].pack}</small>}
+      </div>
+      <Icon name="arrow" />
+    </a>
+  ))}
+</div>
